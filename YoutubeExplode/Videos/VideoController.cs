@@ -14,17 +14,12 @@ namespace YoutubeExplode.Videos;
 
 internal class VideoController(HttpClient http)
 {
-    private string? _visitorData;
-
     protected HttpClient Http { get; } = http;
 
     private async ValueTask<string> ResolveVisitorDataAsync(
         CancellationToken cancellationToken = default
     )
     {
-        if (!string.IsNullOrWhiteSpace(_visitorData))
-            return _visitorData;
-
         using var request = new HttpRequestMessage(
             HttpMethod.Get,
             "https://www.youtube.com/sw.js_data"
@@ -54,7 +49,7 @@ internal class VideoController(HttpClient http)
             throw new YoutubeExplodeException("Failed to resolve visitor data.");
         }
 
-        return _visitorData = value;
+        return value;
     }
 
     public async ValueTask<VideoWatchPage> GetVideoWatchPageAsync(
