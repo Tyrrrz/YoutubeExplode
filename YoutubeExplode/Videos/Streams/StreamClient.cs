@@ -312,7 +312,9 @@ public class StreamClient(HttpClient http)
         // Retry with deciphering
         catch (VideoUnplayableException ex)
             // Only retry on videos that are unplayable for reasons other than being unavailable (deleted, private, etc)
-            when (ex is not VideoUnavailableException)
+            when (ex is not VideoUnavailableException
+                && !ex.Message.Contains("not a bot", StringComparison.OrdinalIgnoreCase)
+            )
         {
             var cipherManifest = await ResolveCipherManifestAsync(cancellationToken);
 
