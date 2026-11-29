@@ -15,6 +15,7 @@ namespace YoutubeExplode.Videos;
 internal class VideoController(HttpClient http)
 {
     private string? _visitorData;
+    private bool _isVisionOsAuthRejected;
 
     protected HttpClient Http { get; } = http;
 
@@ -91,13 +92,20 @@ internal class VideoController(HttpClient http)
     private async ValueTask<PlayerResponse> GetPlayerResponseForVisionOsAsync(
         VideoId videoId,
         string visitorData,
+        bool isAnonymous = false,
         CancellationToken cancellationToken = default
     )
     {
+        // Once YouTube has rejected an authenticated VisionOS request, don't keep trying
+        isAnonymous |= _isVisionOsAuthRejected;
+
         using var request = new HttpRequestMessage(
             HttpMethod.Post,
             "https://www.youtube.com/youtubei/v1/player"
         );
+
+        if (isAnonymous)
+            request.Headers.Add(YoutubeHttpHandler.AnonymousRequestHeader, "1");
 
         request.Content = new StringContent(
             Json.Encode(
@@ -132,6 +140,20 @@ internal class VideoController(HttpClient http)
         );
 
         using var response = await Http.SendAsync(request, cancellationToken);
+
+        // YouTube rejects the VisionOS client when it carries a signed-in session
+        // (cookies + SAPISIDHASH), responding with 400/401/403. Retry without them.
+        if (!isAnonymous && (int)response.StatusCode is 400 or 401 or 403)
+        {
+            _isVisionOsAuthRejected = true;
+            return await GetPlayerResponseForVisionOsAsync(
+                videoId,
+                visitorData,
+                true,
+                cancellationToken
+            );
+        }
+
         response.EnsureSuccessStatusCode();
 
         var playerResponse = PlayerResponse.Parse(
@@ -309,7 +331,11 @@ internal class VideoController(HttpClient http)
         try
         {
             // VisionOS is the primary client, as it works for most videos
-            return await GetPlayerResponseForVisionOsAsync(videoId, visitorData, cancellationToken);
+            return await GetPlayerResponseForVisionOsAsync(
+                videoId,
+                visitorData,
+                cancellationToken: cancellationToken
+            );
         }
         catch (Exception ex) when (ex is VideoUnplayableException or VideoUnavailableException)
         {

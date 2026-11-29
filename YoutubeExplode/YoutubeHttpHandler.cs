@@ -71,7 +71,11 @@ internal partial class YoutubeHttpHandler : ClientDelegatingHandler
         return $"SAPISIDHASH {timestamp}_{tokenHash}";
     }
 
-    private HttpRequestMessage HandleRequest(HttpRequestMessage request)
+    // Marker header that tells the handler to send the request without the user's
+    // cookies and authorization (stripped before the request leaves the client).
+    internal const string AnonymousRequestHeader = "X-YoutubeExplode-Anonymous";
+
+    private HttpRequestMessage HandleRequest(HttpRequestMessage request, bool isAnonymous)
     {
         // Shouldn't happen?
         if (request.RequestUri is null)
@@ -115,6 +119,9 @@ internal partial class YoutubeHttpHandler : ClientDelegatingHandler
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36"
             );
         }
+
+        if (isAnonymous)
+            return request;
 
         // Set cookies
         if (!request.Headers.Contains("Cookie") && _cookieContainer.Count > 0)
@@ -179,12 +186,14 @@ internal partial class YoutubeHttpHandler : ClientDelegatingHandler
         CancellationToken cancellationToken
     )
     {
+        var isAnonymous = request.Headers.Remove(AnonymousRequestHeader);
+
         for (var retriesRemaining = 5; ; retriesRemaining--)
         {
             var response = HandleResponse(
                 await base.SendAsync(
                     // Request will be cloned by the base handler
-                    HandleRequest(request),
+                    HandleRequest(request, isAnonymous),
                     cancellationToken
                 )
             );
