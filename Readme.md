@@ -34,7 +34,9 @@ Behind a layer of abstraction, this library works by scraping raw page data and 
 
 ## Screenshots
 
-![demo](.assets/demo.png)
+| Demo |
+| :---: |
+| ![Demo](.assets/demo.png) |
 
 ## Usage
 
