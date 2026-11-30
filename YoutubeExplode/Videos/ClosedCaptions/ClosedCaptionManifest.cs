@@ -30,6 +30,6 @@ public class ClosedCaptionManifest(IReadOnlyList<ClosedCaptionTrackInfo> tracks)
     public ClosedCaptionTrackInfo GetByLanguage(string language) =>
         TryGetByLanguage(language)
         ?? throw new InvalidOperationException(
-            $"No closed caption track available for language '{language}'."
+            $"No closed caption track available for language: '{language}'."
         );
 }

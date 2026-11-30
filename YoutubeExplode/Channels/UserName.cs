@@ -62,7 +62,7 @@ public partial struct UserName
     public static UserName Parse(string userNameOrUrl) =>
         TryParse(userNameOrUrl)
         ?? throw new ArgumentException(
-            $"Invalid YouTube user name or profile URL '{userNameOrUrl}'."
+            $"Invalid YouTube user name or profile URL: '{userNameOrUrl}'."
         );
 
     /// <summary>

@@ -193,7 +193,7 @@ public partial struct VideoQuality
             396 => 360,
             395 => 240,
             394 => 144,
-            _ => throw new ArgumentException($"Unrecognized itag '{itag}'.", nameof(itag)),
+            _ => throw new ArgumentException($"Unrecognized itag: '{itag}'.", nameof(itag)),
         };
 
         return new VideoQuality(maxHeight, framerate);

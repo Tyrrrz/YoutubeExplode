@@ -76,7 +76,7 @@ public partial struct VideoId
     /// </summary>
     public static VideoId Parse(string videoIdOrUrl) =>
         TryParse(videoIdOrUrl)
-        ?? throw new ArgumentException($"Invalid YouTube video ID or URL '{videoIdOrUrl}'.");
+        ?? throw new ArgumentException($"Invalid YouTube video ID or URL: '{videoIdOrUrl}'.");
 
     /// <summary>
     /// Converts string to ID.

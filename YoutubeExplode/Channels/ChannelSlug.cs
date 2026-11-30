@@ -56,12 +56,12 @@ public partial struct ChannelSlug
         TryNormalize(channelSlugOrUrl)?.Pipe(slug => new ChannelSlug(slug));
 
     /// <summary>
-    /// Parses the specified string as a YouTube channel slug or legacy custom url.
+    /// Parses the specified string as a YouTube channel slug or legacy custom URL.
     /// </summary>
     public static ChannelSlug Parse(string channelSlugOrUrl) =>
         TryParse(channelSlugOrUrl)
         ?? throw new ArgumentException(
-            $"Invalid YouTube channel slug or legacy custom URL '{channelSlugOrUrl}'."
+            $"Invalid YouTube channel slug or legacy custom URL: '{channelSlugOrUrl}'."
         );
 
     /// <summary>
