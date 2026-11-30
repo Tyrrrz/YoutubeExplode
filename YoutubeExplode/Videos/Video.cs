@@ -15,11 +15,41 @@ public class Video(
     DateTimeOffset uploadDate,
     string description,
     TimeSpan? duration,
+    bool isShort,
     IReadOnlyList<Thumbnail> thumbnails,
     IReadOnlyList<string> keywords,
     Engagement engagement
 ) : IVideo
 {
+    /// <summary>
+    /// Initializes an instance of <see cref="Video" />.
+    /// </summary>
+    // Binary backwards compatibility (IsShort was added)
+    [Obsolete("Use the other constructor instead."), ExcludeFromCodeCoverage]
+    public Video(
+        VideoId id,
+        string title,
+        Author author,
+        DateTimeOffset uploadDate,
+        string description,
+        TimeSpan? duration,
+        IReadOnlyList<Thumbnail> thumbnails,
+        IReadOnlyList<string> keywords,
+        Engagement engagement
+    )
+        : this(
+            id,
+            title,
+            author,
+            uploadDate,
+            description,
+            duration,
+            false,
+            thumbnails,
+            keywords,
+            engagement
+        ) { }
+
     /// <inheritdoc />
     public VideoId Id { get; } = id;
 
@@ -44,6 +74,14 @@ public class Video(
 
     /// <inheritdoc />
     public TimeSpan? Duration { get; } = duration;
+
+    /// <summary>
+    /// Indicates whether the video is eligible to be presented as a YouTube Short.
+    /// </summary>
+    /// <remarks>
+    /// Eligible videos are not necessarily presented as Shorts in every context.
+    /// </remarks>
+    public bool IsShort { get; } = isShort;
 
     /// <inheritdoc />
     public IReadOnlyList<Thumbnail> Thumbnails { get; } = thumbnails;
