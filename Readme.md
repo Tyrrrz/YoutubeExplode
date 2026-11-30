@@ -194,6 +194,7 @@ using YoutubeExplode;
 using YoutubeExplode.Common;
 
 using var youtube = new YoutubeClient();
+
 var playlistUrl = "https://youtube.com/playlist?list=PLa1F2ddGya_-UvuAqHAksYnB0qL9yWDO6";
 
 // Get all playlist videos
@@ -209,6 +210,7 @@ You can also enumerate the videos iteratively without waiting for the whole list
 using YoutubeExplode;
 
 using var youtube = new YoutubeClient();
+
 var playlistUrl = "https://youtube.com/playlist?list=PLa1F2ddGya_-UvuAqHAksYnB0qL9yWDO6";
 
 await foreach (var video in youtube.Playlists.GetVideosAsync(playlistUrl))
@@ -224,6 +226,7 @@ If you need precise control over how many requests you send to YouTube, use `Pla
 using YoutubeExplode;
 
 using var youtube = new YoutubeClient();
+
 var playlistUrl = "https://youtube.com/playlist?list=PLa1F2ddGya_-UvuAqHAksYnB0qL9yWDO6";
 
 // Each batch corresponds to one request
@@ -258,43 +261,24 @@ var channel = await youtube.Channels.GetAsync(channelUrl);
 var title = channel.Title; // "Blender"
 ```
 
-You can also get the channel metadata by username or profile URL with `Channels.GetByUserAsync(...)`:
+To get the channel metadata by one of its other identifiers, use the corresponding method:
 
 ```csharp
 using YoutubeExplode;
 
 using var youtube = new YoutubeClient();
 
-var channelUrl = "https://youtube.com/user/BlenderFoundation";
-var channel = await youtube.Channels.GetByUserAsync(channelUrl);
+// https://youtube.com/channel/UCSMOQeBJ2RAnuFungnQOxLg
+var channelById = await youtube.Channels.GetAsync("UCSMOQeBJ2RAnuFungnQOxLg");
 
-var id = channel.Id; // "UCSMOQeBJ2RAnuFungnQOxLg"
-```
+// https://youtube.com/user/BlenderFoundation
+var channelByUserName = await youtube.Channels.GetByUserAsync("BlenderFoundation");
 
-To get the channel metadata by slug or legacy custom URL, use `Channels.GetBySlugAsync(...)`:
+// https://youtube.com/c/BlenderFoundation
+var channelBySlug = await youtube.Channels.GetBySlugAsync("BlenderFoundation");
 
-```csharp
-using YoutubeExplode;
-
-using var youtube = new YoutubeClient();
-
-var channelUrl = "https://youtube.com/c/BlenderFoundation";
-var channel = await youtube.Channels.GetBySlugAsync(channelUrl);
-
-var id = channel.Id; // "UCSMOQeBJ2RAnuFungnQOxLg"
-```
-
-To get the channel metadata by handle or custom URL, use `Channels.GetByHandleAsync(...)`:
-
-```csharp
-using YoutubeExplode;
-
-using var youtube = new YoutubeClient();
-
-var channelUrl = "https://youtube.com/@BlenderOfficial";
-var channel = await youtube.Channels.GetByHandleAsync(channelUrl);
-
-var id = channel.Id; // "UCSMOQeBJ2RAnuFungnQOxLg"
+// https://youtube.com/@BlenderOfficial
+var channelByHandle = await youtube.Channels.GetByHandleAsync("BlenderOfficial");
 ```
 
 #### Retrieving channel uploads
@@ -306,8 +290,8 @@ using YoutubeExplode;
 using YoutubeExplode.Common;
 
 using var youtube = new YoutubeClient();
-var channelUrl = "https://youtube.com/channel/UCSMOQeBJ2RAnuFungnQOxLg";
 
+var channelUrl = "https://youtube.com/channel/UCSMOQeBJ2RAnuFungnQOxLg";
 var videos = await youtube.Channels.GetUploadsAsync(channelUrl);
 ```
 

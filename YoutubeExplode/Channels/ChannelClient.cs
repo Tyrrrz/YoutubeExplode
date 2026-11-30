@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -73,6 +74,35 @@ public class ChannelClient(HttpClient http)
         }
 
         return Get(await _controller.GetChannelPageAsync(channelId, cancellationToken));
+    }
+
+    /// <summary>
+    /// Gets the metadata associated with the specified channel.
+    /// </summary>
+    public async ValueTask<Channel> GetAsync(
+        string channelIdOrUrl,
+        CancellationToken cancellationToken = default
+    )
+    {
+        // Channel identifiers can be mutually ambiguous by themselves, so accept
+        // them only if they are part of a URL, where they can be distinguished by format.
+        if (
+            Uri.TryCreate(channelIdOrUrl, UriKind.Absolute, out var uri)
+            && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+        )
+        {
+            if (ChannelHandle.TryParse(channelIdOrUrl) is { } channelHandle)
+                return await GetByHandleAsync(channelHandle, cancellationToken);
+
+            if (ChannelSlug.TryParse(channelIdOrUrl) is { } channelSlug)
+                return await GetBySlugAsync(channelSlug, cancellationToken);
+
+            if (UserName.TryParse(channelIdOrUrl) is { } userName)
+                return await GetByUserAsync(userName, cancellationToken);
+        }
+
+        // For fallback, assume the provided string is either a channel ID or a URL containing it
+        return await GetAsync(ChannelId.Parse(channelIdOrUrl), cancellationToken);
     }
 
     /// <summary>
