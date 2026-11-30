@@ -88,6 +88,7 @@ public class VideoClient(HttpClient http)
             uploadDate,
             playerResponse.Description ?? "",
             playerResponse.Duration,
+            playerResponse.IsShort ?? watchPage.IsShort ?? false,
             thumbnails,
             playerResponse.Keywords,
             // Engagement statistics may be hidden

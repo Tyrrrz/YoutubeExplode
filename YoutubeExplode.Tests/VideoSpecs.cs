@@ -30,6 +30,7 @@ public class VideoSpecs(ITestOutputHelper testOutput)
         video.UploadDate.Date.Should().Be(new DateTime(2012, 07, 15));
         video.Description.Should().Contain("More about PSY@");
         video.Duration.Should().BeCloseTo(TimeSpan.FromSeconds(252), TimeSpan.FromSeconds(1));
+        video.IsShort.Should().BeFalse();
         video.Thumbnails.Should().NotBeEmpty();
         video
             .Keywords.Should()
@@ -83,6 +84,24 @@ public class VideoSpecs(ITestOutputHelper testOutput)
         var ex = (await act.Should().ThrowAsync<VideoUnavailableException>()).Which;
 
         testOutput.WriteLine(ex.ToString());
+    }
+
+    [Fact]
+    public async Task I_can_get_the_metadata_of_a_short_video()
+    {
+        // Arrange
+        using var youtube = new YoutubeClient();
+
+        // Act
+        var video = await youtube.Videos.GetAsync(VideoIds.Short);
+
+        // Assert
+        video.Id.Value.Should().Be(VideoIds.Short);
+        video.Title.Should().Contain("espresso");
+        video.Author.ChannelId.Value.Should().Be("UCwK9pBa_8dRMhPVyveEzyug");
+        video.Duration.Should().BeCloseTo(TimeSpan.FromSeconds(47), TimeSpan.FromSeconds(1));
+        video.IsShort.Should().BeTrue();
+        video.Thumbnails.Should().NotBeEmpty();
     }
 
     [Theory]
