@@ -25,15 +25,13 @@ public partial class ClosedCaptionDownloadCommand : ClosedCaptionTrackCommandBas
         var trackInfo = await ReadClosedCaptionTrackInfoAsync(console, cancellationToken);
         Directory.CreateForFile(OutputFilePath);
 
-        await console.RunWithProgressAsync(
-            "Downloading closed captions",
-            async progress =>
-                await youtube.Videos.ClosedCaptions.DownloadAsync(
-                    trackInfo,
-                    OutputFilePath,
-                    progress.ToDoubleBased(),
-                    cancellationToken
-                )
+        await console.RunWithProgressAsync("Downloading closed captions", async progress =>
+            await youtube.Videos.ClosedCaptions.DownloadAsync(
+                trackInfo,
+                OutputFilePath,
+                progress.ToDoubleBased(),
+                cancellationToken
+            )
         );
 
         console.Error.WriteLine($"Closed captions saved to '{OutputFilePath}'.");

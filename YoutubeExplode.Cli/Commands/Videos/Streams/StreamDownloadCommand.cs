@@ -25,15 +25,13 @@ public partial class StreamDownloadCommand : StreamCommandBase
         var streamInfo = await ReadStreamInfoAsync(console, cancellationToken);
         Directory.CreateForFile(OutputFilePath);
 
-        await console.RunWithProgressAsync(
-            "Downloading stream",
-            async progress =>
-                await youtube.Videos.Streams.DownloadAsync(
-                    streamInfo,
-                    OutputFilePath,
-                    progress.ToDoubleBased(),
-                    cancellationToken
-                )
+        await console.RunWithProgressAsync("Downloading stream", async progress =>
+            await youtube.Videos.Streams.DownloadAsync(
+                streamInfo,
+                OutputFilePath,
+                progress.ToDoubleBased(),
+                cancellationToken
+            )
         );
 
         console.Error.WriteLine($"Stream saved to '{OutputFilePath}'.");

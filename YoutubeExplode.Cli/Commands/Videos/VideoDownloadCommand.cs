@@ -65,22 +65,20 @@ public partial class VideoDownloadCommand : CommandBase
 
         try
         {
-            await console.RunWithProgressAsync(
-                $"Downloading {VideoId}",
-                async progress =>
-                    await youtube.Videos.DownloadAsync(
-                        VideoId,
-                        outputFilePath,
-                        o =>
-                        {
-                            o.SetContainer(container).SetPreset(Preset);
+            await console.RunWithProgressAsync($"Downloading {VideoId}", async progress =>
+                await youtube.Videos.DownloadAsync(
+                    VideoId,
+                    outputFilePath,
+                    o =>
+                    {
+                        o.SetContainer(container).SetPreset(Preset);
 
-                            if (!string.IsNullOrWhiteSpace(FFmpegPath))
-                                o.SetFFmpegPath(FFmpegPath);
-                        },
-                        progress.ToDoubleBased(),
-                        cancellationToken
-                    )
+                        if (!string.IsNullOrWhiteSpace(FFmpegPath))
+                            o.SetFFmpegPath(FFmpegPath);
+                    },
+                    progress.ToDoubleBased(),
+                    cancellationToken
+                )
             );
         }
         catch (Win32Exception ex)
