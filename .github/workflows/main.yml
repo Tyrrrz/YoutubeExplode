@@ -75,8 +75,9 @@ jobs:
 
       - name: Publish CLI
         run: >
-          dotnet restore YoutubeExplode.Cli --runtime ${{ matrix.rid }} &&
+          dotnet restore YoutubeExplode.Cli --runtime ${{ matrix.rid }} -p:SelfContained=true &&
           dotnet publish YoutubeExplode.Cli
+          --no-restore
           -p:Version=${{ inputs.package-version || (github.ref_type == 'tag' && github.ref_name) || format('0.0.0-ci-{0}', github.sha) }}
           -p:CSharpier_Bypass=true
           -p:PublishTrimmed=true
