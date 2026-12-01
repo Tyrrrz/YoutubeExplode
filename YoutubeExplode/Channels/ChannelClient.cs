@@ -23,26 +23,22 @@ public class ChannelClient(HttpClient http)
 
     private Channel Get(ChannelPage channelPage)
     {
-        var channelId =
-            channelPage.Id
+        var channelId = channelPage.Id
             ?? throw new YoutubeExplodeException("Failed to extract the channel ID.");
 
-        var title =
-            channelPage.Title
+        var title = channelPage.Title
             ?? throw new YoutubeExplodeException("Failed to extract the channel title.");
 
-        var logoUrl =
-            channelPage.LogoUrl
+        var logoUrl = channelPage.LogoUrl
             ?? throw new YoutubeExplodeException("Failed to extract the channel logo URL.");
 
-        var logoSize =
-            Regex
-                .Matches(logoUrl, @"\bs(\d+)\b")
-                .ToArray()
-                .LastOrDefault()
-                ?.Groups[1]
-                .Value.NullIfWhiteSpace()
-                ?.Pipe(s => int.ParseOrNull(s, CultureInfo.InvariantCulture))
+        var logoSize = Regex
+            .Matches(logoUrl, @"\bs(\d+)\b")
+            .ToArray()
+            .LastOrDefault()
+            ?.Groups[1]
+            .Value.NullIfWhiteSpace()
+            ?.Pipe(s => int.ParseOrNull(s, CultureInfo.InvariantCulture))
             ?? 100;
 
         var thumbnails = new[] { new Thumbnail(logoUrl, new Resolution(logoSize, logoSize)) };

@@ -62,7 +62,7 @@ public partial struct ChannelHandle
     public static ChannelHandle Parse(string channelHandleOrUrl) =>
         TryParse(channelHandleOrUrl)
         ?? throw new ArgumentException(
-            $"Invalid YouTube channel handle or custom URL '{channelHandleOrUrl}'."
+            $"Invalid YouTube channel handle or custom URL: '{channelHandleOrUrl}'."
         );
 
     /// <summary>

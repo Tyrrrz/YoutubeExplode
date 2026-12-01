@@ -35,7 +35,9 @@ Behind a layer of abstraction, this library works by scraping raw page data and 
 
 ## Screenshots
 
-![demo](.assets/demo.png)
+| Demo |
+| :---: |
+| ![Demo](.assets/demo.png) |
 
 ## Usage
 
@@ -64,21 +66,12 @@ var duration = video.Duration; // 00:07:20
 
 #### Downloading video streams
 
-Every YouTube video has a number of streams available, differing in containers, video quality, bitrate, framerate, and other parameters.
+Every YouTube video has a number of media streams available, differing in containers, video quality, bitrate, framerate, and other parameters.
 Additionally, the streams are further divided into 3 categories based on their content:
 
 - ~~Muxed streams — contain both video and audio~~ (no longer provided by YouTube)
 - Audio-only streams — contain only audio
 - Video-only streams — contain only video
-
-> [!WARNING]
-> Muxed streams contain both audio and video, but these streams are limited in quality (up to 720p30).
-> To download the video in the highest available quality, you will need to resolve the best audio-only and video-only streams separately and then mux them together.
-> The muxing process can be performed using FFmpeg with the help of the [**YoutubeExplode.Converter**](YoutubeExplode.Converter) package.
-
-> [!WARNING]
-> Muxed streams are deprecated by YouTube and are not guaranteed to be available for every video.
-> If possible, avoid relying on them too much and instead perform muxing manually using the provided audio-only and video-only streams.
 
 You can request the manifest that lists all available streams for a particular video by calling `Videos.Streams.GetManifestAsync(...)`:
 
@@ -91,7 +84,7 @@ var videoUrl = "https://youtube.com/watch?v=u_yIGGhubZs";
 var streamManifest = await youtube.Videos.Streams.GetManifestAsync(videoUrl);
 ```
 
-Once the manifest is obtained, you can filter through the streams and identify the ones you're interested in:
+Once the manifest is obtained, you can filter through the streams to find the ones you're interested in:
 
 ```csharp
 using YoutubeExplode;
@@ -100,30 +93,39 @@ using YoutubeExplode.Videos.Streams;
 // ...
 
 // Get the highest bitrate audio-only stream
-var streamInfo = streamManifest.GetAudioOnlyStreams().GetWithHighestBitrate();
+var streamInfo = streamManifest
+    .GetAudioOnlyStreams()
+    .GetWithHighestBitrate();
 
-// ...or the highest quality MP4 video-only stream
+// Or the highest quality MP4 video-only stream
 var streamInfo = streamManifest
     .GetVideoOnlyStreams()
     .Where(s => s.Container == Container.Mp4)
     .GetWithHighestVideoQuality()
 ```
 
-Finally, you can resolve the actual stream represented by the specified metadata using `Videos.Streams.GetAsync(...)` or download it directly to a file with `Videos.Streams.DownloadAsync(...)`:
+Finally, use `Videos.Streams.GetAsync(...)` to resolve the actual byte stream represented by the specified metadata:
 
 ```csharp
 // ...
 
-// Get the actual stream
-var stream = await youtube.Videos.Streams.GetAsync(streamInfo);
+using var stream = await youtube.Videos.Streams.GetAsync(streamInfo);
 
-// Download the stream to a file
+// Perform any operations on the stream, such as reading its
+// content or copying it to another stream...
+```
+
+You can also download the stream directly to a file with `Videos.Streams.DownloadAsync(...)`:
+
+```csharp
+// ...
+
 await youtube.Videos.Streams.DownloadAsync(streamInfo, $"video.{streamInfo.Container}");
 ```
 
 > [!WARNING]
 > While the `Url` property in the stream metadata can be used to access the underlying content, you need a series of carefully crafted HTTP requests in order to do so.
-> It's highly recommended to use `Videos.Streams.GetAsync(...)` or `Videos.Streams.DownloadAsync(...)` instead, as they will perform all the heavy lifting for you.
+> It's highly recommended to use `Videos.Streams.GetAsync(...)` or `Videos.Streams.DownloadAsync(...)` instead, as they perform all that heavy lifting for you.
 
 #### Downloading closed captions
 
@@ -148,7 +150,7 @@ Then retrieve the metadata for a particular track:
 var trackInfo = trackManifest.GetByLanguage("en");
 ```
 
-Finally, use `Videos.ClosedCaptions.GetAsync(...)` to get the actual content of the track:
+Finally, use `Videos.ClosedCaptions.GetAsync(...)` to get the content of the track:
 
 ```csharp
 // ...
@@ -195,6 +197,7 @@ using YoutubeExplode;
 using YoutubeExplode.Common;
 
 using var youtube = new YoutubeClient();
+
 var playlistUrl = "https://youtube.com/playlist?list=PLa1F2ddGya_-UvuAqHAksYnB0qL9yWDO6";
 
 // Get all playlist videos
@@ -210,6 +213,7 @@ You can also enumerate the videos iteratively without waiting for the whole list
 using YoutubeExplode;
 
 using var youtube = new YoutubeClient();
+
 var playlistUrl = "https://youtube.com/playlist?list=PLa1F2ddGya_-UvuAqHAksYnB0qL9yWDO6";
 
 await foreach (var video in youtube.Playlists.GetVideosAsync(playlistUrl))
@@ -225,6 +229,7 @@ If you need precise control over how many requests you send to YouTube, use `Pla
 using YoutubeExplode;
 
 using var youtube = new YoutubeClient();
+
 var playlistUrl = "https://youtube.com/playlist?list=PLa1F2ddGya_-UvuAqHAksYnB0qL9yWDO6";
 
 // Each batch corresponds to one request
@@ -259,43 +264,24 @@ var channel = await youtube.Channels.GetAsync(channelUrl);
 var title = channel.Title; // "Blender"
 ```
 
-You can also get the channel metadata by username or profile URL with `Channels.GetByUserAsync(...)`:
+To get the channel metadata by one of its other identifiers, use the corresponding method:
 
 ```csharp
 using YoutubeExplode;
 
 using var youtube = new YoutubeClient();
 
-var channelUrl = "https://youtube.com/user/BlenderFoundation";
-var channel = await youtube.Channels.GetByUserAsync(channelUrl);
+// https://youtube.com/channel/UCSMOQeBJ2RAnuFungnQOxLg
+var channelById = await youtube.Channels.GetAsync("UCSMOQeBJ2RAnuFungnQOxLg");
 
-var id = channel.Id; // "UCSMOQeBJ2RAnuFungnQOxLg"
-```
+// https://youtube.com/user/BlenderFoundation
+var channelByUserName = await youtube.Channels.GetByUserAsync("BlenderFoundation");
 
-To get the channel metadata by slug or legacy custom URL, use `Channels.GetBySlugAsync(...)`:
+// https://youtube.com/c/BlenderFoundation
+var channelBySlug = await youtube.Channels.GetBySlugAsync("BlenderFoundation");
 
-```csharp
-using YoutubeExplode;
-
-using var youtube = new YoutubeClient();
-
-var channelUrl = "https://youtube.com/c/BlenderFoundation";
-var channel = await youtube.Channels.GetBySlugAsync(channelUrl);
-
-var id = channel.Id; // "UCSMOQeBJ2RAnuFungnQOxLg"
-```
-
-To get the channel metadata by handle or custom URL, use `Channels.GetByHandleAsync(...)`:
-
-```csharp
-using YoutubeExplode;
-
-using var youtube = new YoutubeClient();
-
-var channelUrl = "https://youtube.com/@BlenderOfficial";
-var channel = await youtube.Channels.GetByHandleAsync(channelUrl);
-
-var id = channel.Id; // "UCSMOQeBJ2RAnuFungnQOxLg"
+// https://youtube.com/@BlenderOfficial
+var channelByHandle = await youtube.Channels.GetByHandleAsync("BlenderOfficial");
 ```
 
 #### Retrieving channel uploads
@@ -307,8 +293,8 @@ using YoutubeExplode;
 using YoutubeExplode.Common;
 
 using var youtube = new YoutubeClient();
-var channelUrl = "https://youtube.com/channel/UCSMOQeBJ2RAnuFungnQOxLg";
 
+var channelUrl = "https://youtube.com/channel/UCSMOQeBJ2RAnuFungnQOxLg";
 var videos = await youtube.Channels.GetUploadsAsync(channelUrl);
 ```
 

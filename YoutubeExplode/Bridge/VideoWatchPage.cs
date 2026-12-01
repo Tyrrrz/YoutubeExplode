@@ -36,6 +36,14 @@ internal partial class VideoWatchPage(IHtmlDocument content)
             );
 
     [Lazy]
+    public bool? IsShort =>
+        content
+            .QuerySelector("meta[property=\"og:url\"]")
+            ?.GetAttribute("content")
+            ?.NullIfWhiteSpace()
+            ?.Pipe(s => s.Contains("/shorts/", StringComparison.OrdinalIgnoreCase));
+
+    [Lazy]
     public long? LikeCount =>
         content
             .Source.Text.Pipe(s =>

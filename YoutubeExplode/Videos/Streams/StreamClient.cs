@@ -36,8 +36,7 @@ public class StreamClient(HttpClient http)
 
         var playerSource = await _controller.GetPlayerSourceAsync(cancellationToken);
 
-        return _cipherManifest =
-            playerSource.CipherManifest
+        return _cipherManifest = playerSource.CipherManifest
             ?? throw new YoutubeExplodeException("Failed to extract the cipher manifest.");
     }
 
@@ -120,8 +119,7 @@ public class StreamClient(HttpClient http)
                 if (string.IsNullOrWhiteSpace(url))
                     return;
 
-                var itag =
-                    streamData.Itag
+                var itag = streamData.Itag
                     ?? throw new YoutubeExplodeException("Failed to extract the stream itag.");
 
                 // Handle cipher-protected streams
@@ -143,12 +141,10 @@ public class StreamClient(HttpClient http)
                 if (contentLength is null)
                     return;
 
-                var container =
-                    streamData.Container?.Pipe(s => new Container(s))
+                var container = streamData.Container?.Pipe(s => new Container(s))
                     ?? throw new YoutubeExplodeException("Failed to extract the stream container.");
 
-                var bitrate =
-                    streamData.Bitrate?.Pipe(s => new Bitrate(s))
+                var bitrate = streamData.Bitrate?.Pipe(s => new Bitrate(s))
                     ?? throw new YoutubeExplodeException("Failed to extract the stream bitrate.");
 
                 var audioLanguage = !string.IsNullOrWhiteSpace(streamData.AudioLanguageCode)
@@ -312,7 +308,9 @@ public class StreamClient(HttpClient http)
         // Retry with deciphering
         catch (VideoUnplayableException ex)
             // Only retry on videos that are unplayable for reasons other than being unavailable (deleted, private, etc)
-            when (ex is not VideoUnavailableException)
+            when (ex is not VideoUnavailableException
+                && !ex.Message.Contains("not a bot", StringComparison.OrdinalIgnoreCase)
+            )
         {
             var cipherManifest = await ResolveCipherManifestAsync(cancellationToken);
 

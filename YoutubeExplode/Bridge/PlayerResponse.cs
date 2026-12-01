@@ -46,12 +46,15 @@ internal partial class PlayerResponse(JsonElement content)
     public string? Author => Details?.GetPropertyOrNull("author")?.GetStringOrNull();
 
     [Lazy]
+    private JsonElement? Microformat =>
+        content.GetPropertyOrNull("microformat")?.GetPropertyOrNull("playerMicroformatRenderer");
+
+    [Lazy]
     public DateTimeOffset? UploadDate =>
-        content
-            .GetPropertyOrNull("microformat")
-            ?.GetPropertyOrNull("playerMicroformatRenderer")
-            ?.GetPropertyOrNull("uploadDate")
-            ?.GetDateTimeOffset();
+        Microformat?.GetPropertyOrNull("uploadDate")?.GetDateTimeOffset();
+
+    [Lazy]
+    public bool? IsShort => Microformat?.GetPropertyOrNull("isShortsEligible")?.GetBooleanOrNull();
 
     [Lazy]
     public TimeSpan? Duration =>

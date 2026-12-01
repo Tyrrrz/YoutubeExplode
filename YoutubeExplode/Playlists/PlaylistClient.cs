@@ -27,8 +27,7 @@ public class PlaylistClient(HttpClient http)
     {
         var response = await _controller.GetPlaylistResponseAsync(playlistId, cancellationToken);
 
-        var title =
-            response.Title
+        var title = response.Title
             ?? throw new YoutubeExplodeException("Failed to extract the playlist title.");
 
         // System playlists have no author
@@ -47,16 +46,13 @@ public class PlaylistClient(HttpClient http)
         var thumbnails = response
             .Thumbnails.Select(t =>
             {
-                var thumbnailUrl =
-                    t.Url
+                var thumbnailUrl = t.Url
                     ?? throw new YoutubeExplodeException("Failed to extract the thumbnail URL.");
 
-                var thumbnailWidth =
-                    t.Width
+                var thumbnailWidth = t.Width
                     ?? throw new YoutubeExplodeException("Failed to extract the thumbnail width.");
 
-                var thumbnailHeight =
-                    t.Height
+                var thumbnailHeight = t.Height
                     ?? throw new YoutubeExplodeException("Failed to extract the thumbnail height.");
 
                 var thumbnailResolution = new Resolution(thumbnailWidth, thumbnailHeight);
@@ -97,32 +93,27 @@ public class PlaylistClient(HttpClient http)
 
                 foreach (var videoData in response.Videos)
                 {
-                    var videoId =
-                        videoData.Id
+                    var videoId = videoData.Id
                         ?? throw new YoutubeExplodeException("Failed to extract the video ID.");
 
                     lastVideoId = videoId;
 
-                    lastVideoIndex =
-                        videoData.Index
+                    lastVideoIndex = videoData.Index
                         ?? throw new YoutubeExplodeException("Failed to extract the video index.");
 
                     // Don't yield the same video twice
                     if (!encounteredIds.Add(videoId))
                         continue;
 
-                    var videoTitle =
-                        videoData.Title
+                    var videoTitle = videoData.Title
                         // Videos without title are legal
                         // https://github.com/Tyrrrz/YoutubeExplode/issues/700
                         ?? "";
 
-                    var videoChannelTitle =
-                        videoData.Author
+                    var videoChannelTitle = videoData.Author
                         ?? throw new YoutubeExplodeException("Failed to extract the video author.");
 
-                    var videoChannelId =
-                        videoData.ChannelId
+                    var videoChannelId = videoData.ChannelId
                         ?? throw new YoutubeExplodeException(
                             "Failed to extract the video channel ID."
                         );
@@ -130,20 +121,17 @@ public class PlaylistClient(HttpClient http)
                     var videoThumbnails = videoData
                         .Thumbnails.Select(t =>
                         {
-                            var thumbnailUrl =
-                                t.Url
+                            var thumbnailUrl = t.Url
                                 ?? throw new YoutubeExplodeException(
                                     "Failed to extract the thumbnail URL."
                                 );
 
-                            var thumbnailWidth =
-                                t.Width
+                            var thumbnailWidth = t.Width
                                 ?? throw new YoutubeExplodeException(
                                     "Failed to extract the thumbnail width."
                                 );
 
-                            var thumbnailHeight =
-                                t.Height
+                            var thumbnailHeight = t.Height
                                 ?? throw new YoutubeExplodeException(
                                     "Failed to extract the thumbnail height."
                                 );

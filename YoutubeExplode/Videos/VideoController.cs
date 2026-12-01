@@ -139,10 +139,18 @@ internal class VideoController(HttpClient http)
         );
 
         if (!playerResponse.IsAvailable)
-            throw new VideoUnavailableException($"Video '{videoId}' is not available.");
+        {
+            throw new VideoUnavailableException(
+                $"Video '{videoId}' is not available. Reason: {playerResponse.PlayabilityError}."
+            );
+        }
 
         if (!playerResponse.IsPlayable)
-            throw new VideoUnplayableException($"Video '{videoId}' is unplayable.");
+        {
+            throw new VideoUnplayableException(
+                $"Video '{videoId}' is unplayable. Reason: {playerResponse.PlayabilityError}."
+            );
+        }
 
         return playerResponse;
     }
@@ -197,10 +205,14 @@ internal class VideoController(HttpClient http)
         );
 
         if (!playerResponse.IsAvailable)
-            throw new VideoUnavailableException($"Video '{videoId}' is not available.");
+            throw new VideoUnavailableException(
+                $"Video '{videoId}' is not available. Reason: {playerResponse.PlayabilityError}."
+            );
 
         if (!playerResponse.IsPlayable)
-            throw new VideoUnplayableException($"Video '{videoId}' is unplayable.");
+            throw new VideoUnplayableException(
+                $"Video '{videoId}' is unplayable. Reason: {playerResponse.PlayabilityError}."
+            );
 
         return playerResponse;
     }
@@ -262,10 +274,14 @@ internal class VideoController(HttpClient http)
         );
 
         if (!playerResponse.IsAvailable)
-            throw new VideoUnavailableException($"Video '{videoId}' is not available.");
+            throw new VideoUnavailableException(
+                $"Video '{videoId}' is not available. Reason: {playerResponse.PlayabilityError}."
+            );
 
         if (!playerResponse.IsPlayable)
-            throw new VideoUnplayableException($"Video '{videoId}' is unplayable.");
+            throw new VideoUnplayableException(
+                $"Video '{videoId}' is unplayable. Reason: {playerResponse.PlayabilityError}."
+            );
 
         return playerResponse;
     }

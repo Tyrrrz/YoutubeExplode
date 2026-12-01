@@ -11,7 +11,7 @@
 
 > [!IMPORTANT]
 > This package relies on [FFmpeg](https://ffmpeg.org) at run time.
-> You can either download it programmatically (e.g., from [FFmpegBin](https://github.com/Tyrrrz/FFmpegBin)), bundle it with your application, or instruct the end-user to [install it](https://ffmpeg.org/download.html).
+> You can download it programmatically (e.g., from [FFmpegBin](https://github.com/Tyrrrz/FFmpegBin)), bundle it with your application, or instruct the end-user to [install it](https://ffmpeg.org/download.html).
 > Either way, ensure that `ffmpeg` is located in your application's probe directory or on the system's `PATH`, or provide a custom location yourself.
 
 ## Usage

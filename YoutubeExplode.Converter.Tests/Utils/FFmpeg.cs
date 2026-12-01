@@ -73,8 +73,7 @@ public static class FFmpeg
         // Extract the executable
         using (var zip = ZipFile.OpenRead(archiveFile.Path))
         {
-            var entry =
-                zip.GetEntry(FileName)
+            var entry = zip.GetEntry(FileName)
                 ?? throw new FileNotFoundException(
                     "Downloaded archive doesn't contain the FFmpeg executable."
                 );

@@ -51,24 +51,20 @@ public class SearchClient(HttpClient http)
                     break;
                 }
 
-                var videoId =
-                    videoData.Id
+                var videoId = videoData.Id
                     ?? throw new YoutubeExplodeException("Failed to extract the video ID.");
 
                 // Don't yield the same result twice
                 if (!encounteredIds.Add(videoId))
                     continue;
 
-                var videoTitle =
-                    videoData.Title
+                var videoTitle = videoData.Title
                     ?? throw new YoutubeExplodeException("Failed to extract the video title.");
 
-                var videoChannelTitle =
-                    videoData.Author
+                var videoChannelTitle = videoData.Author
                     ?? throw new YoutubeExplodeException("Failed to extract the video author.");
 
-                var videoChannelId =
-                    videoData.ChannelId
+                var videoChannelId = videoData.ChannelId
                     ?? throw new YoutubeExplodeException("Failed to extract the video channel ID.");
 
                 // Some videos have invalid channel IDs (e.g., just "UC"). Such videos appear to generally
@@ -81,20 +77,17 @@ public class SearchClient(HttpClient http)
                 var videoThumbnails = videoData
                     .Thumbnails.Select(t =>
                     {
-                        var thumbnailUrl =
-                            t.Url
+                        var thumbnailUrl = t.Url
                             ?? throw new YoutubeExplodeException(
                                 "Failed to extract the video thumbnail URL."
                             );
 
-                        var thumbnailWidth =
-                            t.Width
+                        var thumbnailWidth = t.Width
                             ?? throw new YoutubeExplodeException(
                                 "Failed to extract the video thumbnail width."
                             );
 
-                        var thumbnailHeight =
-                            t.Height
+                        var thumbnailHeight = t.Height
                             ?? throw new YoutubeExplodeException(
                                 "Failed to extract the video thumbnail height."
                             );
@@ -126,16 +119,14 @@ public class SearchClient(HttpClient http)
                     break;
                 }
 
-                var playlistId =
-                    playlistData.Id
+                var playlistId = playlistData.Id
                     ?? throw new YoutubeExplodeException("Failed to extract the playlist ID.");
 
                 // Don't yield the same result twice
                 if (!encounteredIds.Add(playlistId))
                     continue;
 
-                var playlistTitle =
-                    playlistData.Title
+                var playlistTitle = playlistData.Title
                     ?? throw new YoutubeExplodeException("Failed to extract the playlist title.");
 
                 // System playlists have no author
@@ -148,20 +139,17 @@ public class SearchClient(HttpClient http)
                 var playlistThumbnails = playlistData
                     .Thumbnails.Select(t =>
                     {
-                        var thumbnailUrl =
-                            t.Url
+                        var thumbnailUrl = t.Url
                             ?? throw new YoutubeExplodeException(
                                 "Failed to extract the playlist thumbnail URL."
                             );
 
-                        var thumbnailWidth =
-                            t.Width
+                        var thumbnailWidth = t.Width
                             ?? throw new YoutubeExplodeException(
                                 "Failed to extract the playlist thumbnail width."
                             );
 
-                        var thumbnailHeight =
-                            t.Height
+                        var thumbnailHeight = t.Height
                             ?? throw new YoutubeExplodeException(
                                 "Failed to extract the playlist thumbnail height."
                             );
@@ -191,31 +179,26 @@ public class SearchClient(HttpClient http)
                     break;
                 }
 
-                var channelId =
-                    channelData.Id
+                var channelId = channelData.Id
                     ?? throw new YoutubeExplodeException("Failed to extract the channel ID.");
 
-                var channelTitle =
-                    channelData.Title
+                var channelTitle = channelData.Title
                     ?? throw new YoutubeExplodeException("Failed to extract the channel title.");
 
                 var channelThumbnails = channelData
                     .Thumbnails.Select(t =>
                     {
-                        var thumbnailUrl =
-                            t.Url
+                        var thumbnailUrl = t.Url
                             ?? throw new YoutubeExplodeException(
                                 "Failed to extract the channel thumbnail URL."
                             );
 
-                        var thumbnailWidth =
-                            t.Width
+                        var thumbnailWidth = t.Width
                             ?? throw new YoutubeExplodeException(
                                 "Failed to extract the channel thumbnail width."
                             );
 
-                        var thumbnailHeight =
-                            t.Height
+                        var thumbnailHeight = t.Height
                             ?? throw new YoutubeExplodeException(
                                 "Failed to extract the channel thumbnail height."
                             );

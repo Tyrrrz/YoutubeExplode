@@ -206,13 +206,10 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         var filePath = Path.Combine(dir.Path, "video.mp3");
 
         // Act
-        await youtube.Videos.DownloadAsync(
-            "9bZkp7q19f0",
-            filePath,
-            o =>
-                o.SetFFmpegPath(FFmpeg.FilePath)
-                    .SetContainer("mp4")
-                    .SetPreset(ConversionPreset.UltraFast)
+        await youtube.Videos.DownloadAsync("9bZkp7q19f0", filePath, o =>
+            o.SetFFmpegPath(FFmpeg.FilePath)
+                .SetContainer("mp4")
+                .SetPreset(ConversionPreset.UltraFast)
         );
 
         // Assert
@@ -230,13 +227,10 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
 
         // Act
         var act = async () =>
-            await youtube.Videos.DownloadAsync(
-                "9bZkp7q19f0",
-                filePath,
-                o =>
-                    o.SetFFmpegPath(FFmpeg.FilePath)
-                        .SetContainer("invalid_format")
-                        .SetPreset(ConversionPreset.UltraFast)
+            await youtube.Videos.DownloadAsync("9bZkp7q19f0", filePath, o =>
+                o.SetFFmpegPath(FFmpeg.FilePath)
+                    .SetContainer("invalid_format")
+                    .SetPreset(ConversionPreset.UltraFast)
             );
 
         // Assert

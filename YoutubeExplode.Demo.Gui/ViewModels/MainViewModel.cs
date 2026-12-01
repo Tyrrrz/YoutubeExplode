@@ -87,8 +87,7 @@ public partial class MainViewModel : ObservableObject
         IReadOnlyList<string>? fileTypes
     )
     {
-        var topLevel =
-            Application.Current?.ApplicationLifetime?.TryGetTopLevel()
+        var topLevel = Application.Current?.ApplicationLifetime?.TryGetTopLevel()
             ?? throw new ApplicationException("Could not find the top-level visual element.");
 
         var file = await topLevel.StorageProvider.SaveFilePickerAsync(
