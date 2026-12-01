@@ -29,7 +29,7 @@ yte video cc download --output <path>
 yte playlist get <playlist-id>
 yte playlist videos <playlist-id>
 
-yte channel get <channel-id-or-url> [--kind <Id|UserName|Slug|Handle>]
+yte channel get <channel-id-or-url>
 
 yte search <query> [--filter <None|Videos|Playlists|Channels>]
 ```
