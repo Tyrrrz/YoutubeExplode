@@ -10,7 +10,7 @@ namespace YoutubeExplode.Cli.Commands.Channels;
 [Command("channel get", Description = "Gets the metadata of a channel.")]
 public partial class ChannelGetCommand : CommandBase
 {
-    [CommandParameter(0, Description = "Channel ID, user name, slug, handle, or URL.")]
+    [CommandParameter(0, Description = "Channel ID or URL.")]
     public required string ChannelIdOrUrl { get; set; }
 
     protected override async ValueTask ExecuteAsync(
