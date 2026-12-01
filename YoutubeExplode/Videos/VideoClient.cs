@@ -36,42 +36,34 @@ public class VideoClient(HttpClient http)
     {
         var watchPage = await _controller.GetVideoWatchPageAsync(videoId, cancellationToken);
 
-        var playerResponse =
-            watchPage.PlayerResponse
+        var playerResponse = watchPage.PlayerResponse
             ?? await _controller.GetPlayerResponseAsync(videoId, cancellationToken);
 
-        var title =
-            playerResponse.Title
+        var title = playerResponse.Title
             // Videos without title are legal
             // https://github.com/Tyrrrz/YoutubeExplode/issues/700
             ?? "";
 
-        var channelTitle =
-            playerResponse.Author
+        var channelTitle = playerResponse.Author
             ?? throw new YoutubeExplodeException("Failed to extract the video author.");
 
-        var channelId =
-            playerResponse.ChannelId
+        var channelId = playerResponse.ChannelId
             ?? throw new YoutubeExplodeException("Failed to extract the video channel ID.");
 
-        var uploadDate =
-            playerResponse.UploadDate
+        var uploadDate = playerResponse.UploadDate
             ?? watchPage.UploadDate
             ?? throw new YoutubeExplodeException("Failed to extract the video upload date.");
 
         var thumbnails = playerResponse
             .Thumbnails.Select(t =>
             {
-                var thumbnailUrl =
-                    t.Url
+                var thumbnailUrl = t.Url
                     ?? throw new YoutubeExplodeException("Failed to extract the thumbnail URL.");
 
-                var thumbnailWidth =
-                    t.Width
+                var thumbnailWidth = t.Width
                     ?? throw new YoutubeExplodeException("Failed to extract the thumbnail width.");
 
-                var thumbnailHeight =
-                    t.Height
+                var thumbnailHeight = t.Height
                     ?? throw new YoutubeExplodeException("Failed to extract the thumbnail height.");
 
                 var thumbnailResolution = new Resolution(thumbnailWidth, thumbnailHeight);

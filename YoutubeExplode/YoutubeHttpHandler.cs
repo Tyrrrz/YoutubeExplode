@@ -49,12 +49,11 @@ internal partial class YoutubeHttpHandler : ClientDelegatingHandler
     {
         var cookies = _cookieContainer.GetCookies(uri).Cast<Cookie>().ToArray();
 
-        var sessionId =
-            cookies
-                .FirstOrDefault(c =>
-                    string.Equals(c.Name, "__Secure-3PAPISID", StringComparison.Ordinal)
-                )
-                ?.Value
+        var sessionId = cookies
+            .FirstOrDefault(c =>
+                string.Equals(c.Name, "__Secure-3PAPISID", StringComparison.Ordinal)
+            )
+            ?.Value
             ?? cookies
                 .FirstOrDefault(c => string.Equals(c.Name, "SAPISID", StringComparison.Ordinal))
                 ?.Value;

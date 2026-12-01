@@ -13,7 +13,8 @@
     x:DataType="viewModels:MainViewModel"
     Icon="/favicon.ico"
     Loaded="Window_OnLoaded"
-    WindowStartupLocation="CenterScreen">
+    WindowStartupLocation="CenterScreen"
+>
     <Window.DataContext>
         <viewModels:MainViewModel />
     </Window.DataContext>
@@ -23,7 +24,8 @@
         <StackPanel
             Background="{DynamicResource MaterialDarkBackgroundBrush}"
             DockPanel.Dock="Top"
-            Orientation="Vertical">
+            Orientation="Vertical"
+        >
             <!--  Query  -->
             <materialControls:Card Margin="12">
                 <TextBox
@@ -31,17 +33,16 @@
                     FontSize="16"
                     PlaceholderText="YouTube video URL or ID"
                     Text="{Binding Query}"
-                    Theme="{DynamicResource SoloTextBox}">
+                    Theme="{DynamicResource SoloTextBox}"
+                >
                     <TextBox.InnerRightContent>
                         <Button
                             Padding="4"
                             Command="{Binding PullMetadataCommand}"
                             IsDefault="True"
-                            Theme="{DynamicResource MaterialFlatButton}">
-                            <materialIcons:MaterialIcon
-                                Width="24"
-                                Height="24"
-                                Kind="ArrowRight" />
+                            Theme="{DynamicResource MaterialFlatButton}"
+                        >
+                            <materialIcons:MaterialIcon Width="24" Height="24" Kind="ArrowRight" />
                         </Button>
                     </TextBox.InnerRightContent>
                 </TextBox>
@@ -52,7 +53,8 @@
                 Height="2"
                 Background="Transparent"
                 IsIndeterminate="{Binding IsProgressIndeterminate}"
-                Value="{Binding Progress}" />
+                Value="{Binding Progress}"
+            />
         </StackPanel>
 
         <!--  Video info  -->
@@ -60,11 +62,15 @@
             DockPanel.Dock="Bottom"
             HorizontalScrollBarVisibility="Disabled"
             IsVisible="{Binding IsDataAvailable}"
-            VerticalScrollBarVisibility="Auto">
+            VerticalScrollBarVisibility="Auto"
+        >
             <StackPanel Orientation="Vertical">
                 <Panel HorizontalAlignment="Stretch" Background="Black">
                     <!--  Thumbnail  -->
-                    <Image Height="180" asyncImageLoader:ImageLoader.Source="{Binding VideoThumbnail.Url}" />
+                    <Image
+                        Height="180"
+                        asyncImageLoader:ImageLoader.Source="{Binding VideoThumbnail.Url}"
+                    />
 
                     <!--  Duration  -->
                     <TextBlock
@@ -74,7 +80,8 @@
                         VerticalAlignment="Bottom"
                         Background="Black"
                         Foreground="{DynamicResource MaterialDarkForegroundBrush}"
-                        Text="{Binding Video.Duration, TargetNullValue=Live}" />
+                        Text="{Binding Video.Duration, TargetNullValue=Live}"
+                    />
                 </Panel>
 
                 <!--  Basic metadata  -->
@@ -86,7 +93,8 @@
                             FontSize="18"
                             FontWeight="SemiBold"
                             Text="{Binding Video.Title}"
-                            TextTrimming="CharacterEllipsis" />
+                            TextTrimming="CharacterEllipsis"
+                        />
 
                         <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto">
                             <!--  Author image  -->
@@ -99,7 +107,8 @@
                                 Margin="6,6,0,6"
                                 VerticalAlignment="Top"
                                 asyncImageLoader:ImageLoader.Source="{Binding ChannelThumbnail.Url}"
-                                DockPanel.Dock="Left" />
+                                DockPanel.Dock="Left"
+                            />
 
                             <!--  Author name  -->
                             <TextBlock
@@ -108,7 +117,8 @@
                                 Margin="6,6,6,4"
                                 VerticalAlignment="Bottom"
                                 FontSize="14"
-                                Text="{Binding Channel.Title}" />
+                                Text="{Binding Channel.Title}"
+                            />
 
                             <!--  Views  -->
                             <TextBlock
@@ -117,7 +127,8 @@
                                 Margin="6,6,6,4"
                                 HorizontalAlignment="Right"
                                 FontSize="16"
-                                FontWeight="SemiLight">
+                                FontWeight="SemiLight"
+                            >
                                 <Run Text="{Binding Video.Engagement.ViewCount, StringFormat={}{0:N0}, Mode=OneWay}" />
                                 <Run Text="views" />
                             </TextBlock>
@@ -129,7 +140,8 @@
                                 Height="2"
                                 Margin="6,0,0,1"
                                 HorizontalAlignment="Stretch"
-                                Background="{DynamicResource MaterialDividerBrush}" />
+                                Background="{DynamicResource MaterialDividerBrush}"
+                            />
 
                             <!--  Rating bar  -->
                             <ProgressBar
@@ -141,7 +153,8 @@
                                 HorizontalAlignment="Stretch"
                                 Maximum="5"
                                 Minimum="1"
-                                Value="{Binding Video.Engagement.AverageRating}" />
+                                Value="{Binding Video.Engagement.AverageRating}"
+                            />
 
                             <!--  Upload date  -->
                             <TextBlock
@@ -149,7 +162,8 @@
                                 Grid.Column="1"
                                 Margin="6,4,6,6"
                                 FontWeight="SemiLight"
-                                Text="{Binding Video.UploadDate, StringFormat={}{0:MMM d\, yyyy}}" />
+                                Text="{Binding Video.UploadDate, StringFormat={}{0:MMM d\, yyyy}}"
+                            />
 
                             <!--  Likes and dislikes  -->
                             <StackPanel
@@ -157,22 +171,29 @@
                                 Grid.Column="2"
                                 Margin="6"
                                 HorizontalAlignment="Right"
-                                Orientation="Horizontal">
-                                <materialIcons:MaterialIcon VerticalAlignment="Center" Kind="ThumbUp" />
+                                Orientation="Horizontal"
+                            >
+                                <materialIcons:MaterialIcon
+                                    VerticalAlignment="Center"
+                                    Kind="ThumbUp"
+                                />
                                 <TextBlock
                                     Margin="3,0,0,0"
                                     VerticalAlignment="Center"
                                     FontWeight="SemiLight"
-                                    Text="{Binding Video.Engagement.LikeCount, StringFormat={}{0:N0}}" />
+                                    Text="{Binding Video.Engagement.LikeCount, StringFormat={}{0:N0}}"
+                                />
                                 <materialIcons:MaterialIcon
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
-                                    Kind="ThumbDown" />
+                                    Kind="ThumbDown"
+                                />
                                 <TextBlock
                                     Margin="3,0,0,0"
                                     VerticalAlignment="Center"
                                     FontWeight="SemiLight"
-                                    Text="{Binding Video.Engagement.DislikeCount, StringFormat={}{0:N0}}" />
+                                    Text="{Binding Video.Engagement.DislikeCount, StringFormat={}{0:N0}}"
+                                />
                             </StackPanel>
                         </Grid>
                     </StackPanel>
@@ -186,18 +207,17 @@
                                 Width="18"
                                 Height="18"
                                 VerticalAlignment="Center"
-                                Kind="CommentTextOutline" />
+                                Kind="CommentTextOutline"
+                            />
                             <TextBlock
                                 Margin="6,0,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="15"
-                                Text="Description" />
+                                Text="Description"
+                            />
                         </StackPanel>
                     </Expander.Header>
-                    <TextBlock
-                        Margin="16"
-                        Text="{Binding Video.Description}"
-                        TextWrapping="Wrap" />
+                    <TextBlock Margin="16" Text="{Binding Video.Description}" TextWrapping="Wrap" />
                 </Expander>
 
                 <!--  Keywords  -->
@@ -208,18 +228,21 @@
                                 Width="18"
                                 Height="18"
                                 VerticalAlignment="Center"
-                                Kind="Magnify" />
+                                Kind="Magnify"
+                            />
                             <TextBlock
                                 Margin="6,0,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="15"
-                                Text="Keywords" />
+                                Text="Keywords"
+                            />
                         </StackPanel>
                     </Expander.Header>
                     <TextBlock
                         Margin="16"
                         Text="{Binding Video.Keywords, Converter={x:Static converters:EnumerableToJoinedStringConverter.Instance}}"
-                        TextWrapping="Wrap" />
+                        TextWrapping="Wrap"
+                    />
                 </Expander>
 
                 <!--  Media streams  -->
@@ -230,20 +253,19 @@
                                 Width="18"
                                 Height="18"
                                 VerticalAlignment="Center"
-                                Kind="PlayCircleOutline" />
+                                Kind="PlayCircleOutline"
+                            />
                             <TextBlock
                                 Margin="6,0,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="15"
-                                Text="Media streams" />
+                                Text="Media streams"
+                            />
                         </StackPanel>
                     </Expander.Header>
                     <StackPanel Orientation="Vertical">
                         <!--  Muxed  -->
-                        <TextBlock
-                            Margin="16,16,16,8"
-                            FontSize="14"
-                            Text="Muxed streams:" />
+                        <TextBlock Margin="16,16,16,8" FontSize="14" Text="Muxed streams:" />
                         <ItemsControl Margin="16,0,6,0" ItemsSource="{Binding MuxedStreamInfos}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -254,26 +276,43 @@
                                             VerticalAlignment="Center"
                                             Command="{Binding $parent[Window].((viewModels:MainViewModel)DataContext).DownloadStreamCommand}"
                                             CommandParameter="{Binding}"
-                                            Theme="{DynamicResource MaterialFlatButton}">
+                                            Theme="{DynamicResource MaterialFlatButton}"
+                                        >
                                             <materialIcons:MaterialIcon
                                                 Width="24"
                                                 Height="24"
-                                                Kind="Download" />
+                                                Kind="Download"
+                                            />
                                         </Button>
 
                                         <!--  Stream info  -->
                                         <TextBlock Margin="6,0,0,0" VerticalAlignment="Center">
                                             <Run Text="Quality:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding VideoQuality.Label, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding VideoQuality.Label, Mode=OneWay}"
+                                            />
                                             <Run />
                                             <Run Text="Container:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding Container, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Container, Mode=OneWay}"
+                                            />
                                             <Run />
                                             <Run Text="Codecs:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding VideoCodec, Mode=OneWay}" /><Run Text=", " /><Run FontWeight="SemiBold" Text="{Binding AudioCodec, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding VideoCodec, Mode=OneWay}"
+                                            /><Run Text=", " /><Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding AudioCodec, Mode=OneWay}"
+                                            />
                                             <Run />
                                             <Run Text="Size:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding Size, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Size, Mode=OneWay}"
+                                            />
                                         </TextBlock>
                                     </StackPanel>
                                 </DataTemplate>
@@ -281,11 +320,11 @@
                         </ItemsControl>
 
                         <!--  Video-only  -->
-                        <TextBlock
-                            Margin="16,8,16,8"
-                            FontSize="14"
-                            Text="Video-only streams:" />
-                        <ItemsControl Margin="16,0,6,0" ItemsSource="{Binding VideoOnlyStreamInfos}">
+                        <TextBlock Margin="16,8,16,8" FontSize="14" Text="Video-only streams:" />
+                        <ItemsControl
+                            Margin="16,0,6,0"
+                            ItemsSource="{Binding VideoOnlyStreamInfos}"
+                        >
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -295,26 +334,40 @@
                                             VerticalAlignment="Center"
                                             Command="{Binding $parent[Window].((viewModels:MainViewModel)DataContext).DownloadStreamCommand}"
                                             CommandParameter="{Binding}"
-                                            Theme="{DynamicResource MaterialFlatButton}">
+                                            Theme="{DynamicResource MaterialFlatButton}"
+                                        >
                                             <materialIcons:MaterialIcon
                                                 Width="24"
                                                 Height="24"
-                                                Kind="Download" />
+                                                Kind="Download"
+                                            />
                                         </Button>
 
                                         <!--  Stream info  -->
                                         <TextBlock Margin="6,0,0,0" VerticalAlignment="Center">
                                             <Run Text="Quality:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding VideoQuality.Label, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding VideoQuality.Label, Mode=OneWay}"
+                                            />
                                             <Run />
                                             <Run Text="Container:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding Container, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Container, Mode=OneWay}"
+                                            />
                                             <Run />
                                             <Run Text="Codec:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding VideoCodec, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding VideoCodec, Mode=OneWay}"
+                                            />
                                             <Run />
                                             <Run Text="Size:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding Size, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Size, Mode=OneWay}"
+                                            />
                                         </TextBlock>
                                     </StackPanel>
                                 </DataTemplate>
@@ -322,11 +375,11 @@
                         </ItemsControl>
 
                         <!--  Audio-only  -->
-                        <TextBlock
-                            Margin="16,8,16,8"
-                            FontSize="14"
-                            Text="Audio-only streams:" />
-                        <ItemsControl Margin="16,0,6,16" ItemsSource="{Binding AudioOnlyStreamInfos}">
+                        <TextBlock Margin="16,8,16,8" FontSize="14" Text="Audio-only streams:" />
+                        <ItemsControl
+                            Margin="16,0,6,16"
+                            ItemsSource="{Binding AudioOnlyStreamInfos}"
+                        >
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -336,23 +389,34 @@
                                             VerticalAlignment="Center"
                                             Command="{Binding $parent[Window].((viewModels:MainViewModel)DataContext).DownloadStreamCommand}"
                                             CommandParameter="{Binding}"
-                                            Theme="{DynamicResource MaterialFlatButton}">
+                                            Theme="{DynamicResource MaterialFlatButton}"
+                                        >
                                             <materialIcons:MaterialIcon
                                                 Width="24"
                                                 Height="24"
-                                                Kind="Download" />
+                                                Kind="Download"
+                                            />
                                         </Button>
 
                                         <!--  Stream info  -->
                                         <TextBlock Margin="6,0,0,0" VerticalAlignment="Center">
                                             <Run Text="Container:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding Container, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Container, Mode=OneWay}"
+                                            />
                                             <Run />
                                             <Run Text="Codec:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding AudioCodec, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding AudioCodec, Mode=OneWay}"
+                                            />
                                             <Run />
                                             <Run Text="Size:" />
-                                            <Run FontWeight="SemiBold" Text="{Binding Size, Mode=OneWay}" />
+                                            <Run
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Size, Mode=OneWay}"
+                                            />
                                         </TextBlock>
                                     </StackPanel>
                                 </DataTemplate>
@@ -369,12 +433,14 @@
                                 Width="18"
                                 Height="18"
                                 VerticalAlignment="Center"
-                                Kind="ClosedCaption" />
+                                Kind="ClosedCaption"
+                            />
                             <TextBlock
                                 Margin="6,0,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="15"
-                                Text="Closed captions" />
+                                Text="Closed captions"
+                            />
                         </StackPanel>
                     </Expander.Header>
                     <ItemsControl Margin="16" ItemsSource="{Binding ClosedCaptionTrackInfos}">
@@ -387,20 +453,28 @@
                                         VerticalAlignment="Center"
                                         Command="{Binding $parent[Window].((viewModels:MainViewModel)DataContext).DownloadClosedCaptionTrackCommand}"
                                         CommandParameter="{Binding}"
-                                        Theme="{DynamicResource MaterialFlatButton}">
+                                        Theme="{DynamicResource MaterialFlatButton}"
+                                    >
                                         <materialIcons:MaterialIcon
                                             Width="24"
                                             Height="24"
-                                            Kind="Download" />
+                                            Kind="Download"
+                                        />
                                     </Button>
 
                                     <!--  Closed caption track info  -->
                                     <TextBlock Margin="6,0,0,0" VerticalAlignment="Center">
                                         <Run Text="Language:" />
-                                        <Run FontWeight="SemiBold" Text="{Binding Language.Name, Mode=OneWay}" />
+                                        <Run
+                                            FontWeight="SemiBold"
+                                            Text="{Binding Language.Name, Mode=OneWay}"
+                                        />
                                         <Run />
                                         <Run Text="Auto-generated:" />
-                                        <Run FontWeight="SemiBold" Text="{Binding IsAutoGenerated, Converter={x:Static converters:BoolToYesNoStringConverter.Instance}, Mode=OneWay}" />
+                                        <Run
+                                            FontWeight="SemiBold"
+                                            Text="{Binding IsAutoGenerated, Converter={x:Static converters:BoolToYesNoStringConverter.Instance}, Mode=OneWay}"
+                                        />
                                     </TextBlock>
                                 </StackPanel>
                             </DataTemplate>
