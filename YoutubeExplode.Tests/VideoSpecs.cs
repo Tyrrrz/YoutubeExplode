@@ -1,17 +1,15 @@
 using System;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
-using Xunit.Abstractions;
 using YoutubeExplode.Common;
 using YoutubeExplode.Exceptions;
 using YoutubeExplode.Tests.TestData;
 
 namespace YoutubeExplode.Tests;
 
-public class VideoSpecs(ITestOutputHelper testOutput)
+public class VideoSpecs
 {
-    [Fact]
+    [Test]
     public async Task I_can_get_the_metadata_of_a_video()
     {
         // Arrange
@@ -56,7 +54,7 @@ public class VideoSpecs(ITestOutputHelper testOutput)
         video.Engagement.AverageRating.Should().BeGreaterThanOrEqualTo(0);
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_try_to_get_the_metadata_of_a_video_and_get_an_error_if_it_is_private()
     {
         // Arrange
@@ -68,10 +66,10 @@ public class VideoSpecs(ITestOutputHelper testOutput)
         // Assert
         var ex = (await act.Should().ThrowAsync<VideoUnavailableException>()).Which;
 
-        testOutput.WriteLine(ex.ToString());
+        TestContext.Current!.OutputWriter.WriteLine(ex.ToString());
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_try_to_get_the_metadata_of_a_video_and_get_an_error_if_it_does_not_exist()
     {
         // Arrange
@@ -83,10 +81,10 @@ public class VideoSpecs(ITestOutputHelper testOutput)
         // Assert
         var ex = (await act.Should().ThrowAsync<VideoUnavailableException>()).Which;
 
-        testOutput.WriteLine(ex.ToString());
+        TestContext.Current!.OutputWriter.WriteLine(ex.ToString());
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_the_metadata_of_a_short_video()
     {
         // Arrange
@@ -104,14 +102,14 @@ public class VideoSpecs(ITestOutputHelper testOutput)
         video.Thumbnails.Should().NotBeEmpty();
     }
 
-    [Theory]
-    [InlineData(VideoIds.Normal)]
-    [InlineData(VideoIds.Unlisted)]
-    [InlineData(VideoIds.RequiresPurchaseDistributed)]
-    [InlineData(VideoIds.EmbedRestrictedByYouTube)]
-    [InlineData(VideoIds.EmbedRestrictedByAuthor)]
-    [InlineData(VideoIds.ContentCheckViolent)]
-    [InlineData(VideoIds.WithBrokenTitle)]
+    [Test]
+    [Arguments(VideoIds.Normal)]
+    [Arguments(VideoIds.Unlisted)]
+    [Arguments(VideoIds.RequiresPurchaseDistributed)]
+    [Arguments(VideoIds.EmbedRestrictedByYouTube)]
+    [Arguments(VideoIds.EmbedRestrictedByAuthor)]
+    [Arguments(VideoIds.ContentCheckViolent)]
+    [Arguments(VideoIds.WithBrokenTitle)]
     public async Task I_can_get_the_metadata_of_any_available_video(string videoId)
     {
         // Arrange
@@ -133,7 +131,7 @@ public class VideoSpecs(ITestOutputHelper testOutput)
         video.Thumbnails.Should().NotBeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_the_highest_resolution_thumbnail_from_a_video()
     {
         // Arrange

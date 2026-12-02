@@ -2,19 +2,16 @@ using System.IO;
 using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit;
-using Xunit;
-using Xunit.Abstractions;
 using YoutubeExplode.Converter.Tests.Utils;
 
 namespace YoutubeExplode.Converter.Tests;
 
-public class EnvironmentSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
+public class EnvironmentSpecs
 {
+    [Before(Test)]
     public async Task InitializeAsync() => await FFmpeg.InitializeAsync();
 
-    public Task DisposeAsync() => Task.CompletedTask;
-
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_with_custom_environment_variables_passed_to_FFmpeg()
     {
         // Arrange
@@ -42,6 +39,6 @@ public class EnvironmentSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         // Assert
         File.Exists(logFilePath).Should().BeTrue();
 
-        testOutput.WriteLine(await File.ReadAllTextAsync(logFilePath));
+        TestContext.Current.OutputWriter.WriteLine(await File.ReadAllTextAsync(logFilePath));
     }
 }

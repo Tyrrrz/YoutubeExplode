@@ -1,17 +1,15 @@
 using System.Linq;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
-using Xunit.Abstractions;
 using YoutubeExplode.Common;
 using YoutubeExplode.Exceptions;
 using YoutubeExplode.Tests.TestData;
 
 namespace YoutubeExplode.Tests;
 
-public class PlaylistSpecs(ITestOutputHelper testOutput)
+public class PlaylistSpecs
 {
-    [Fact]
+    [Test]
     public async Task I_can_get_the_metadata_of_a_playlist()
     {
         // Arrange
@@ -35,7 +33,7 @@ public class PlaylistSpecs(ITestOutputHelper testOutput)
         playlist.Thumbnails.Should().NotBeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_try_to_get_the_metadata_of_a_playlist_and_get_an_error_if_it_is_private()
     {
         // Arrange
@@ -47,10 +45,10 @@ public class PlaylistSpecs(ITestOutputHelper testOutput)
         // Assert
         var ex = (await act.Should().ThrowAsync<PlaylistUnavailableException>()).Which;
 
-        testOutput.WriteLine(ex.ToString());
+        TestContext.Current!.OutputWriter.WriteLine(ex.ToString());
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_try_to_get_the_metadata_of_a_playlist_and_get_an_error_if_it_does_not_exist()
     {
         // Arrange
@@ -62,17 +60,17 @@ public class PlaylistSpecs(ITestOutputHelper testOutput)
         // Assert
         var ex = (await act.Should().ThrowAsync<PlaylistUnavailableException>()).Which;
 
-        testOutput.WriteLine(ex.ToString());
+        TestContext.Current!.OutputWriter.WriteLine(ex.ToString());
     }
 
-    [Theory]
-    [InlineData(PlaylistIds.Normal)]
-    [InlineData(PlaylistIds.MusicMix)]
-    [InlineData(PlaylistIds.VideoMix)]
-    [InlineData(PlaylistIds.MusicAlbum)]
-    [InlineData(PlaylistIds.Weird)]
-    [InlineData(PlaylistIds.ContainsLongVideos)]
-    [InlineData(PlaylistIds.ContainsUnavailableVideos)]
+    [Test]
+    [Arguments(PlaylistIds.Normal)]
+    [Arguments(PlaylistIds.MusicMix)]
+    [Arguments(PlaylistIds.VideoMix)]
+    [Arguments(PlaylistIds.MusicAlbum)]
+    [Arguments(PlaylistIds.Weird)]
+    [Arguments(PlaylistIds.ContainsLongVideos)]
+    [Arguments(PlaylistIds.ContainsUnavailableVideos)]
     public async Task I_can_get_the_metadata_of_any_available_playlist(string playlistId)
     {
         // Arrange
@@ -90,7 +88,7 @@ public class PlaylistSpecs(ITestOutputHelper testOutput)
         playlist.Thumbnails.Should().NotBeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_videos_included_in_a_playlist()
     {
         // Arrange
@@ -129,7 +127,7 @@ public class PlaylistSpecs(ITestOutputHelper testOutput)
             ]);
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_videos_included_in_a_large_playlist()
     {
         // Arrange
@@ -156,15 +154,15 @@ public class PlaylistSpecs(ITestOutputHelper testOutput)
             ]);
     }
 
-    [Theory]
-    [InlineData(PlaylistIds.Normal)]
-    [InlineData(PlaylistIds.MusicMix)]
-    [InlineData(PlaylistIds.VideoMix)]
-    [InlineData(PlaylistIds.MusicAlbum)]
-    [InlineData(PlaylistIds.UserUploads)]
-    [InlineData(PlaylistIds.Weird)]
-    [InlineData(PlaylistIds.ContainsLongVideos)]
-    [InlineData(PlaylistIds.ContainsUnavailableVideos)]
+    [Test]
+    [Arguments(PlaylistIds.Normal)]
+    [Arguments(PlaylistIds.MusicMix)]
+    [Arguments(PlaylistIds.VideoMix)]
+    [Arguments(PlaylistIds.MusicAlbum)]
+    [Arguments(PlaylistIds.UserUploads)]
+    [Arguments(PlaylistIds.Weird)]
+    [Arguments(PlaylistIds.ContainsLongVideos)]
+    [Arguments(PlaylistIds.ContainsUnavailableVideos)]
     public async Task I_can_get_videos_included_in_any_available_playlist(string playlistId)
     {
         // Arrange
@@ -177,7 +175,7 @@ public class PlaylistSpecs(ITestOutputHelper testOutput)
         videos.Should().NotBeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_a_subset_of_videos_included_in_a_playlist()
     {
         // Arrange

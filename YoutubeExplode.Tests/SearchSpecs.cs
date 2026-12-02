@@ -2,14 +2,13 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Xunit;
 using YoutubeExplode.Common;
 
 namespace YoutubeExplode.Tests;
 
 public class SearchSpecs
 {
-    [Fact]
+    [Test]
     public async Task I_can_get_results_from_a_search_query()
     {
         // Arrange
@@ -27,7 +26,7 @@ public class SearchSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_results_from_a_search_query_that_contains_special_characters()
     {
         // Arrange
@@ -41,7 +40,7 @@ public class SearchSpecs
         results.Should().Contain(r => r.Title.Contains("dune", StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_results_from_a_search_query_that_contains_non_ascii_characters()
     {
         // https://github.com/Tyrrrz/YoutubeExplode/issues/787
@@ -59,7 +58,7 @@ public class SearchSpecs
             .Contain(r => r.Title.Contains("נועה קירל", StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_results_from_a_search_query_that_contains_non_ascii_characters_and_special_characters()
     {
         // https://github.com/Tyrrrz/YoutubeExplode/issues/787
@@ -77,7 +76,7 @@ public class SearchSpecs
             .Contain(r => r.Title.Contains("נועה קירל", StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_video_results_from_a_search_query()
     {
         // Arrange
@@ -90,7 +89,7 @@ public class SearchSpecs
         videos.Should().HaveCountGreaterThanOrEqualTo(50);
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_playlist_results_from_a_search_query()
     {
         // Arrange
@@ -113,7 +112,7 @@ public class SearchSpecs
         lastThumb.Resolution.Should().NotBeSameAs(default(Resolution));
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_channel_results_from_a_search_query()
     {
         // Arrange
