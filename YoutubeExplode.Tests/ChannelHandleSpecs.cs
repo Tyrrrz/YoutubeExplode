@@ -1,15 +1,14 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 using YoutubeExplode.Channels;
 
 namespace YoutubeExplode.Tests;
 
 public class ChannelHandleSpecs
 {
-    [Theory]
-    [InlineData("BeauMiles")]
-    [InlineData("a-z.0_9")]
+    [Test]
+    [Arguments("BeauMiles")]
+    [Arguments("a-z.0_9")]
     public void I_can_parse_a_channel_handle_from_a_handle_string(string channelHandle)
     {
         // Act
@@ -19,9 +18,9 @@ public class ChannelHandleSpecs
         parsed.Value.Should().Be(channelHandle);
     }
 
-    [Theory]
-    [InlineData("youtube.com/@BeauMiles", "BeauMiles")]
-    [InlineData("youtube.com/@a-z.0_9", "a-z.0_9")]
+    [Test]
+    [Arguments("youtube.com/@BeauMiles", "BeauMiles")]
+    [Arguments("youtube.com/@a-z.0_9", "a-z.0_9")]
     public void I_can_parse_a_channel_handle_from_a_URL_string(
         string channelUrl,
         string expectedChannelHandle
@@ -34,15 +33,15 @@ public class ChannelHandleSpecs
         parsed.Value.Should().Be(expectedChannelHandle);
     }
 
-    [Theory]
-    [InlineData("")]
-    [InlineData("foo bar")]
-    [InlineData("youtube.com/")]
-    [InlineData("youtube.com@BeauMiles")]
-    [InlineData("youtube.com/@=BeauMiles")]
-    [InlineData("youtube.com/@BeauMile$")]
-    [InlineData("youtube.com/@Beau+Miles")]
-    [InlineData("youtube.com/?@BeauMiles")]
+    [Test]
+    [Arguments("")]
+    [Arguments("foo bar")]
+    [Arguments("youtube.com/")]
+    [Arguments("youtube.com@BeauMiles")]
+    [Arguments("youtube.com/@=BeauMiles")]
+    [Arguments("youtube.com/@BeauMile$")]
+    [Arguments("youtube.com/@Beau+Miles")]
+    [Arguments("youtube.com/?@BeauMiles")]
     public void I_can_try_to_parse_a_channel_handle_and_get_an_error_if_the_input_string_is_invalid(
         string channelHandleOrUrl
     )

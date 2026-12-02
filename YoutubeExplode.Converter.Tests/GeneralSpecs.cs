@@ -7,20 +7,17 @@ using AwesomeAssertions;
 using Gress;
 using PowerKit;
 using PowerKit.Extensions;
-using Xunit;
-using Xunit.Abstractions;
 using YoutubeExplode.Converter.Tests.Utils;
 using YoutubeExplode.Videos.Streams;
 
 namespace YoutubeExplode.Converter.Tests;
 
-public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
+public class GeneralSpecs
 {
+    [Before(Test)]
     public async Task InitializeAsync() => await FFmpeg.InitializeAsync();
 
-    public Task DisposeAsync() => Task.CompletedTask;
-
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_as_a_single_mp4_file()
     {
         // Arrange
@@ -36,7 +33,7 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         MediaFormat.IsMp4File(filePath).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_as_a_single_webm_file()
     {
         // Arrange
@@ -52,7 +49,7 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         MediaFormat.IsWebMFile(filePath).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_as_a_single_mp3_file()
     {
         // Arrange
@@ -68,7 +65,7 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         MediaFormat.IsMp3File(filePath).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_as_a_single_ogg_file()
     {
         // Arrange
@@ -84,7 +81,7 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         MediaFormat.IsOggFile(filePath).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_as_a_single_mp4_file_with_multiple_streams()
     {
         // Arrange
@@ -140,7 +137,7 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         }
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_as_a_single_webm_file_with_multiple_streams()
     {
         // Arrange
@@ -196,7 +193,7 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         }
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_with_custom_conversion_settings()
     {
         // Arrange
@@ -216,7 +213,7 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         MediaFormat.IsMp4File(filePath).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_try_to_download_a_video_and_get_an_error_if_the_conversion_settings_are_invalid()
     {
         // Arrange
@@ -238,10 +235,10 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
 
         Directory.EnumerateFiles(dir.Path, "*", SearchOption.AllDirectories).Should().BeEmpty();
 
-        testOutput.WriteLine(ex.ToString());
+        TestContext.Current.OutputWriter.WriteLine(ex.ToString());
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_while_tracking_progress()
     {
         // Arrange
@@ -262,6 +259,6 @@ public class GeneralSpecs(ITestOutputHelper testOutput) : IAsyncLifetime
         progressValues.Should().NotContain(p => p < 0 || p > 1);
 
         foreach (var value in progressValues)
-            testOutput.WriteLine($"Progress: {value:P2}");
+            TestContext.Current.OutputWriter.WriteLine($"Progress: {value:P2}");
     }
 }

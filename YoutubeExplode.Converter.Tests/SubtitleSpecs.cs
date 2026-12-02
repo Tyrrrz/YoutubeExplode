@@ -5,19 +5,17 @@ using System.Threading.Tasks;
 using AwesomeAssertions;
 using PowerKit;
 using PowerKit.Extensions;
-using Xunit;
 using YoutubeExplode.Converter.Tests.Utils;
 using YoutubeExplode.Videos.Streams;
 
 namespace YoutubeExplode.Converter.Tests;
 
-public class SubtitleSpecs : IAsyncLifetime
+public class SubtitleSpecs
 {
+    [Before(Test)]
     public async Task InitializeAsync() => await FFmpeg.InitializeAsync();
 
-    public Task DisposeAsync() => Task.CompletedTask;
-
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_as_a_single_mp4_file_with_subtitles()
     {
         // Arrange
@@ -55,7 +53,7 @@ public class SubtitleSpecs : IAsyncLifetime
         }
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_video_as_a_single_webm_file_with_subtitles()
     {
         // Arrange

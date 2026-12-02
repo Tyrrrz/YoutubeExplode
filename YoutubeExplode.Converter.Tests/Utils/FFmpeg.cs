@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
-using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -21,7 +20,7 @@ public static class FFmpeg
 
     public static string FilePath { get; } =
         Path.Combine(
-            Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)
+            Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location)
                 ?? Directory.GetCurrentDirectory(),
             FileName
         );

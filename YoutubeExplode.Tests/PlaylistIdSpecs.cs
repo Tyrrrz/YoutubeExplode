@@ -1,27 +1,26 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
 using YoutubeExplode.Playlists;
 
 namespace YoutubeExplode.Tests;
 
 public class PlaylistIdSpecs
 {
-    [Theory]
-    [InlineData("WL")]
-    [InlineData("LL")]
-    [InlineData("RDMM")]
-    [InlineData("PL601B2E69B03FAB9D")]
-    [InlineData("PLI5YfMzCfRtZ8eV576YoY3vIYrHjyVm_e")]
-    [InlineData("PLWwAypAcFRgKFlxtLbn_u14zddtDJj3mk")]
-    [InlineData("OLAK5uy_mtOdjCW76nDvf5yOzgcAVMYpJ5gcW5uKU")]
-    [InlineData("RD1hu8-y6fKg0")]
-    [InlineData("RDMMU-ty-2B02VY")]
-    [InlineData("RDCLAK5uy_lf8okgl2ygD075nhnJVjlfhwp8NsUgEbs")]
-    [InlineData("ULl6WWX-BgIiE")]
-    [InlineData("UUTMt7iMWa7jy0fNXIktwyLA")]
-    [InlineData("OLAK5uy_lLeonUugocG5J0EUAEDmbskX4emejKwcM")]
-    [InlineData("FLEnBXANsKmyj2r9xVyKoDiQ")]
+    [Test]
+    [Arguments("WL")]
+    [Arguments("LL")]
+    [Arguments("RDMM")]
+    [Arguments("PL601B2E69B03FAB9D")]
+    [Arguments("PLI5YfMzCfRtZ8eV576YoY3vIYrHjyVm_e")]
+    [Arguments("PLWwAypAcFRgKFlxtLbn_u14zddtDJj3mk")]
+    [Arguments("OLAK5uy_mtOdjCW76nDvf5yOzgcAVMYpJ5gcW5uKU")]
+    [Arguments("RD1hu8-y6fKg0")]
+    [Arguments("RDMMU-ty-2B02VY")]
+    [Arguments("RDCLAK5uy_lf8okgl2ygD075nhnJVjlfhwp8NsUgEbs")]
+    [Arguments("ULl6WWX-BgIiE")]
+    [Arguments("UUTMt7iMWa7jy0fNXIktwyLA")]
+    [Arguments("OLAK5uy_lLeonUugocG5J0EUAEDmbskX4emejKwcM")]
+    [Arguments("FLEnBXANsKmyj2r9xVyKoDiQ")]
     public void I_can_parse_a_playlist_ID_from_an_ID_string(string playlistId)
     {
         // Act
@@ -31,24 +30,24 @@ public class PlaylistIdSpecs
         parsed.Value.Should().Be(playlistId);
     }
 
-    [Theory]
-    [InlineData(
+    [Test]
+    [Arguments(
         "youtube.com/playlist?list=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H",
         "PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H"
     )]
-    [InlineData(
+    [Arguments(
         "youtube.com/watch?v=b8m9zhNAgKs&list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr",
         "PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr"
     )]
-    [InlineData(
+    [Arguments(
         "youtu.be/b8m9zhNAgKs/?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr",
         "PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr"
     )]
-    [InlineData(
+    [Arguments(
         "youtube.com/embed/b8m9zhNAgKs/?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr",
         "PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr"
     )]
-    [InlineData(
+    [Arguments(
         "youtube.com/watch?v=x2ZRoWQ0grU&list=RDEMNJhLy4rECJ_fG8NL-joqsg",
         "RDEMNJhLy4rECJ_fG8NL-joqsg"
     )]
@@ -64,12 +63,12 @@ public class PlaylistIdSpecs
         parsed.Value.Should().Be(expectedPlaylistId);
     }
 
-    [Theory]
-    [InlineData("")]
-    [InlineData("PLm_3vnTS-pvmZFuF L1Pyhqf8kTTYVKjW")]
-    [InlineData("PLm_3vnTS-pvmZFuF3L=Pyhqf8kTTYVKjW")]
-    [InlineData("youtube.com/playlist?lisp=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H")]
-    [InlineData("youtube.com/")]
+    [Test]
+    [Arguments("")]
+    [Arguments("PLm_3vnTS-pvmZFuF L1Pyhqf8kTTYVKjW")]
+    [Arguments("PLm_3vnTS-pvmZFuF3L=Pyhqf8kTTYVKjW")]
+    [Arguments("youtube.com/playlist?lisp=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H")]
+    [Arguments("youtube.com/")]
     public void I_can_try_to_parse_a_playlist_ID_and_get_an_error_if_the_input_string_is_invalid(
         string playlistIdOrUrl
     )
