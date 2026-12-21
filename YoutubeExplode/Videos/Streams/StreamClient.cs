@@ -333,11 +333,27 @@ public class StreamClient(HttpClient http)
         CancellationToken cancellationToken = default
     )
     {
+        var isVisitorReset = false;
+
         for (var retriesRemaining = 5; ; retriesRemaining--)
         {
             try
             {
                 return new StreamManifest(await GetStreamInfosAsync(videoId, cancellationToken));
+            }
+            // The visitor may have been rejected by YouTube, so retry once with a new one
+            catch (Exception ex)
+                when (!isVisitorReset
+                    && (
+                        ex is HttpRequestException
+                            && ex.Message.Contains("403", StringComparison.Ordinal)
+                        || ex is VideoUnplayableException
+                            && ex.Message.Contains("not a bot", StringComparison.OrdinalIgnoreCase)
+                    )
+                )
+            {
+                isVisitorReset = true;
+                _controller.ResetVisitor();
             }
             // Retry on connectivity issues
             catch (Exception ex)
