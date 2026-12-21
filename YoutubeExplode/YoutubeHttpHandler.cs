@@ -119,6 +119,26 @@ internal partial class YoutubeHttpHandler : ClientDelegatingHandler
         if (!request.Headers.Contains("Cookie") && _cookieContainer.Count > 0)
         {
             var cookieHeaderValue = _cookieContainer.GetCookieHeader(request.RequestUri);
+
+            // Visitor data requests must not carry over a previously issued visitor,
+            // otherwise YouTube keeps returning the same (possibly rejected) visitor.
+            if (
+                request.RequestUri.AbsolutePath.Equals("/sw.js_data", StringComparison.Ordinal)
+                && !string.IsNullOrWhiteSpace(cookieHeaderValue)
+            )
+            {
+                cookieHeaderValue = string.Join(
+                    "; ",
+                    cookieHeaderValue
+                        .Split([';'], StringSplitOptions.RemoveEmptyEntries)
+                        .Select(c => c.Trim())
+                        .Where(c =>
+                            !c.StartsWith("VISITOR_INFO1_LIVE=", StringComparison.Ordinal)
+                            && !c.StartsWith("VISITOR_PRIVACY_METADATA=", StringComparison.Ordinal)
+                        )
+                );
+            }
+
             if (!string.IsNullOrWhiteSpace(cookieHeaderValue))
                 request.Headers.Add("Cookie", cookieHeaderValue);
         }
