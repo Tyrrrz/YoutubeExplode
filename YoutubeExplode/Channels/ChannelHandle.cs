@@ -37,14 +37,16 @@ public partial struct ChannelHandle
         // Try to extract the handle from the URL
         // https://www.youtube.com/@Tyrrrz
         if (
-            YoutubeUrl.TryParse(channelHandleOrUrl) is not { IsShortened: false } url
-            || url.TryGetPathSegment(0) is not ['@', .. var handle]
+            YoutubeUrl.TryParse(channelHandleOrUrl) is { IsShortened: false } url
+            && url.TryGetPathSegment(0) is ['@', .. var handle]
+            && !string.IsNullOrWhiteSpace(handle)
+            && IsValid(handle)
         )
         {
-            return null;
+            return handle;
         }
 
-        return !string.IsNullOrWhiteSpace(handle) && IsValid(handle) ? handle : null;
+        return null;
     }
 
     /// <summary>

@@ -35,27 +35,30 @@ public partial struct VideoId
             return videoIdOrUrl;
 
         // Try to extract the ID from the URL
-        if (YoutubeUrl.TryParse(videoIdOrUrl) is not { } url)
-            return null;
-
-        var id = url.TryGetPathSegment(0) switch
+        if (YoutubeUrl.TryParse(videoIdOrUrl) is { } url)
         {
-            // Regular video URL
-            // https://www.youtube.com/watch?v=yIVRs6YSbOM
-            // https://youtu.be/watch?v=Fcds0_MrgNU
-            "watch" => url.TryGetQueryParameter("v"),
-            // Embed, shorts, or live URL
-            // https://www.youtube.com/embed/yIVRs6YSbOM
-            // https://www.youtube.com/shorts/sKL1vjP0tIo
-            // https://www.youtube.com/live/jfKfPfyJRdk
-            "embed" or "shorts" or "live" when !url.IsShortened => url.TryGetPathSegment(1),
-            // Short video URL
-            // https://youtu.be/yIVRs6YSbOM
-            var segment when url.IsShortened => segment,
-            _ => null,
-        };
+            var id = url.TryGetPathSegment(0) switch
+            {
+                // Regular video URL
+                // https://www.youtube.com/watch?v=yIVRs6YSbOM
+                // https://youtu.be/watch?v=Fcds0_MrgNU
+                "watch" => url.TryGetQueryParameter("v"),
+                // Embed, shorts, or live URL
+                // https://www.youtube.com/embed/yIVRs6YSbOM
+                // https://www.youtube.com/shorts/sKL1vjP0tIo
+                // https://www.youtube.com/live/jfKfPfyJRdk
+                "embed" or "shorts" or "live" when !url.IsShortened => url.TryGetPathSegment(1),
+                // Short video URL
+                // https://youtu.be/yIVRs6YSbOM
+                var segment when url.IsShortened => segment,
+                _ => null,
+            };
 
-        return id is not null && IsValid(id) ? id : null;
+            if (id is not null && IsValid(id))
+                return id;
+        }
+
+        return null;
     }
 
     /// <summary>

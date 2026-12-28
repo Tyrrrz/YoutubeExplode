@@ -36,16 +36,17 @@ public partial struct ChannelSlug
         // Try to extract the slug from the URL
         // https://www.youtube.com/c/Tyrrrz
         if (
-            YoutubeUrl.TryParse(channelSlugOrUrl) is not { IsShortened: false } url
-            || !string.Equals(url.TryGetPathSegment(0), "c", StringComparison.Ordinal)
+            YoutubeUrl.TryParse(channelSlugOrUrl) is { IsShortened: false } url
+            && string.Equals(url.TryGetPathSegment(0), "c", StringComparison.Ordinal)
+            && url.TryGetPathSegment(1) is { } slug
+            && !string.IsNullOrWhiteSpace(slug)
+            && IsValid(slug)
         )
         {
-            return null;
+            return slug;
         }
 
-        var slug = url.TryGetPathSegment(1);
-
-        return !string.IsNullOrWhiteSpace(slug) && IsValid(slug) ? slug : null;
+        return null;
     }
 
     /// <summary>

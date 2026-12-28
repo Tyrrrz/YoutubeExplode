@@ -37,16 +37,17 @@ public partial struct UserName
         // Try to extract the user name from the URL
         // https://www.youtube.com/user/TheTyrrr
         if (
-            YoutubeUrl.TryParse(userNameOrUrl) is not { IsShortened: false } url
-            || !string.Equals(url.TryGetPathSegment(0), "user", StringComparison.Ordinal)
+            YoutubeUrl.TryParse(userNameOrUrl) is { IsShortened: false } url
+            && string.Equals(url.TryGetPathSegment(0), "user", StringComparison.Ordinal)
+            && url.TryGetPathSegment(1) is { } userName
+            && !string.IsNullOrWhiteSpace(userName)
+            && IsValid(userName)
         )
         {
-            return null;
+            return userName;
         }
 
-        var userName = url.TryGetPathSegment(1);
-
-        return !string.IsNullOrWhiteSpace(userName) && IsValid(userName) ? userName : null;
+        return null;
     }
 
     /// <summary>

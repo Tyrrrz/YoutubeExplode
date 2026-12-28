@@ -37,25 +37,29 @@ public partial struct PlaylistId
             return playlistIdOrUrl;
 
         // Try to extract the ID from the URL
-        if (YoutubeUrl.TryParse(playlistIdOrUrl) is not { } url)
-            return null;
-
         // Regular playlist URL
         // https://www.youtube.com/playlist?list=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H
         // Video or embed URL with playlist ID
         // https://www.youtube.com/watch?v=b8m9zhNAgKs&list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
         // https://youtu.be/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
         // https://www.youtube.com/embed/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
-        var pathSegment = url.TryGetPathSegment(0);
-        var id =
-            url.IsShortened
-            || string.Equals(pathSegment, "playlist", StringComparison.Ordinal)
-            || string.Equals(pathSegment, "watch", StringComparison.Ordinal)
-            || string.Equals(pathSegment, "embed", StringComparison.Ordinal)
-                ? url.TryGetQueryParameter("list")
-                : null;
+        if (
+            YoutubeUrl.TryParse(playlistIdOrUrl) is { } url
+            && url.TryGetPathSegment(0) is var pathSegment
+            && (
+                url.IsShortened
+                || string.Equals(pathSegment, "playlist", StringComparison.Ordinal)
+                || string.Equals(pathSegment, "watch", StringComparison.Ordinal)
+                || string.Equals(pathSegment, "embed", StringComparison.Ordinal)
+            )
+            && url.TryGetQueryParameter("list") is { } id
+            && IsValid(id)
+        )
+        {
+            return id;
+        }
 
-        return id is not null && IsValid(id) ? id : null;
+        return null;
     }
 
     /// <summary>
