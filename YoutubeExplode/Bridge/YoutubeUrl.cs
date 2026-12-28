@@ -40,9 +40,10 @@ internal class YoutubeUrl(Uri uri)
 
         var result = new YoutubeUrl(uri);
 
-        // Allow subdomains and country-specific domains, such as m.youtube.com or youtube.co.uk
         var isYouTubeHost =
+            // This implicitly checks for YouTube domains
             result.IsShortened
+            // Allow subdomains and country-specific domains, such as m.youtube.com or youtube.co.uk
             || uri.Host.StartsWith("youtube.", StringComparison.Ordinal)
             || uri.Host.Contains(".youtube.");
 
