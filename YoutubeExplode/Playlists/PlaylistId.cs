@@ -46,8 +46,12 @@ public partial struct PlaylistId
         // https://www.youtube.com/watch?v=b8m9zhNAgKs&list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
         // https://youtu.be/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
         // https://www.youtube.com/embed/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
+        var pathSegment = url.TryGetPathSegment(0);
         var id =
-            url.IsShortened || url.TryGetPathSegment(0) is "playlist" or "watch" or "embed"
+            url.IsShortened
+            || string.Equals(pathSegment, "playlist", StringComparison.Ordinal)
+            || string.Equals(pathSegment, "watch", StringComparison.Ordinal)
+            || string.Equals(pathSegment, "embed", StringComparison.Ordinal)
                 ? url.TryGetQueryParameter("list")
                 : null;
 

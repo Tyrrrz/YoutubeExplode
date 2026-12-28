@@ -40,7 +40,7 @@ public partial struct ChannelId
         // https://www.youtube.com/channel/UC3xnGqlcL3y-GXz5N3wiTJQ
         if (
             YoutubeUrl.TryParse(channelIdOrUrl) is not { IsShortened: false } url
-            || url.TryGetPathSegment(0) != "channel"
+            || !string.Equals(url.TryGetPathSegment(0), "channel", StringComparison.Ordinal)
         )
         {
             return null;

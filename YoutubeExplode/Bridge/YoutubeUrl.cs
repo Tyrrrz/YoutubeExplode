@@ -8,32 +8,35 @@ namespace YoutubeExplode.Bridge;
 
 internal class YoutubeUrl(Uri uri)
 {
-    private readonly IReadOnlyList<string> _segments = uri.AbsolutePath.Split(
+    private readonly IReadOnlyList<string> _pathSegments = uri.AbsolutePath.Split(
         ['/'],
         StringSplitOptions.RemoveEmptyEntries
     );
 
-    public bool IsShortened { get; } = uri.Host is "youtu.be" or "www.youtu.be";
+    public bool IsShortened { get; } =
+        string.Equals(uri.Host, "youtu.be", StringComparison.Ordinal)
+        || string.Equals(uri.Host, "www.youtu.be", StringComparison.Ordinal);
 
     public string? TryGetPathSegment(int index) =>
-        _segments.ElementAtOrDefault(index) is { } segment ? WebUtility.UrlDecode(segment) : null;
+        _pathSegments.ElementAtOrDefault(index) is { } segment
+            ? WebUtility.UrlDecode(segment)
+            : null;
 
     public string? TryGetQueryParameter(string key) =>
         UrlEx.TryGetQueryParameterValue(uri.Query, key);
 
     public static YoutubeUrl? TryParse(string url)
     {
-        url = url.Trim();
-
-        // Scheme is optional in user input
-        var absoluteUrl =
-            url.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
-            || url.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
-                ? url
-                : "https://" + url;
-
-        if (!Uri.TryCreate(absoluteUrl, UriKind.Absolute, out var uri))
+        if (
+            !Uri.TryCreate(url.Trim(), UriKind.Absolute, out var uri)
+            || !(
+                string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.Ordinal)
+                || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.Ordinal)
+            )
+        )
+        {
             return null;
+        }
 
         var result = new YoutubeUrl(uri);
 

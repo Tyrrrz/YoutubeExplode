@@ -37,7 +37,7 @@ public partial struct ChannelSlug
         // https://www.youtube.com/c/Tyrrrz
         if (
             YoutubeUrl.TryParse(channelSlugOrUrl) is not { IsShortened: false } url
-            || url.TryGetPathSegment(0) != "c"
+            || !string.Equals(url.TryGetPathSegment(0), "c", StringComparison.Ordinal)
         )
         {
             return null;

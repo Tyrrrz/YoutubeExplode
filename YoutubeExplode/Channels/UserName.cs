@@ -38,7 +38,7 @@ public partial struct UserName
         // https://www.youtube.com/user/TheTyrrr
         if (
             YoutubeUrl.TryParse(userNameOrUrl) is not { IsShortened: false } url
-            || url.TryGetPathSegment(0) != "user"
+            || !string.Equals(url.TryGetPathSegment(0), "user", StringComparison.Ordinal)
         )
         {
             return null;

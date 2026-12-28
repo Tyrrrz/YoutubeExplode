@@ -19,9 +19,9 @@ public class ChannelIdSpecs
     }
 
     [Test]
-    [Arguments("youtube.com/channel/UC3xnGqlcL3y-GXz5N3wiTJQ", "UC3xnGqlcL3y-GXz5N3wiTJQ")]
-    [Arguments("youtube.com/channel/UCkQO3QsgTpNTsOw6ujimT5Q", "UCkQO3QsgTpNTsOw6ujimT5Q")]
-    [Arguments("youtube.com/channel/UCQtjJDOYluum87LA4sI6xcg", "UCQtjJDOYluum87LA4sI6xcg")]
+    [Arguments("https://youtube.com/channel/UC3xnGqlcL3y-GXz5N3wiTJQ", "UC3xnGqlcL3y-GXz5N3wiTJQ")]
+    [Arguments("https://youtube.com/channel/UCkQO3QsgTpNTsOw6ujimT5Q", "UCkQO3QsgTpNTsOw6ujimT5Q")]
+    [Arguments("https://youtube.com/channel/UCQtjJDOYluum87LA4sI6xcg", "UCQtjJDOYluum87LA4sI6xcg")]
     public void I_can_parse_a_channel_ID_from_a_URL_string(
         string channelUrl,
         string expectedChannelId
@@ -38,9 +38,9 @@ public class ChannelIdSpecs
     [Arguments("")]
     [Arguments("UC3xnGqlcL3y-GXz5N3wiTJ")]
     [Arguments("UC3xnGqlcL y-GXz5N3wiTJQ")]
-    [Arguments("youtube.com/?channel=UCUC3xnGqlcL3y-GXz5N3wiTJQ")]
-    [Arguments("youtube.com/channel/asd")]
-    [Arguments("youtube.com/")]
+    [Arguments("https://youtube.com/?channel=UCUC3xnGqlcL3y-GXz5N3wiTJQ")]
+    [Arguments("https://youtube.com/channel/asd")]
+    [Arguments("https://youtube.com/")]
     public void I_can_try_to_parse_a_channel_ID_and_get_an_error_if_the_input_string_is_invalid(
         string channelIdOrUrl
     )
