@@ -8,7 +8,10 @@ namespace YoutubeExplode.Bridge;
 
 internal class YoutubeUrl(Uri uri)
 {
-    private readonly IReadOnlyList<string> _segments = uri.AbsolutePath.Trim('/').Split('/');
+    private readonly IReadOnlyList<string> _segments = uri.AbsolutePath.Split(
+        ['/'],
+        StringSplitOptions.RemoveEmptyEntries
+    );
 
     public bool IsShortened { get; } = uri.Host is "youtu.be" or "www.youtu.be";
 

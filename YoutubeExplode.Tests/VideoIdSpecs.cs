@@ -24,6 +24,7 @@ public class VideoIdSpecs
     [Arguments("youtu.be/watch?v=Fcds0_MrgNU", "Fcds0_MrgNU")]
     [Arguments("youtu.be/yIVRs6YSbOM", "yIVRs6YSbOM")]
     [Arguments("youtube.com/embed/yIVRs6YSbOM", "yIVRs6YSbOM")]
+    [Arguments("youtube.com//embed//yIVRs6YSbOM", "yIVRs6YSbOM")]
     [Arguments("youtube.com/shorts/sKL1vjP0tIo", "sKL1vjP0tIo")]
     [Arguments("youtube.com/live/jfKfPfyJRdk", "jfKfPfyJRdk")]
     [Arguments("HTTPS://m.YouTube.co.uk/watch?feature=share&v=yIVRs6YSbOM#t=10", "yIVRs6YSbOM")]
