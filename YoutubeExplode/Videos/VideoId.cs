@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Net;
-using System.Text.RegularExpressions;
 using PowerKit.Extensions;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Videos;
 
@@ -27,12 +26,6 @@ public partial struct VideoId
 
     private static string? TryNormalize(string? videoIdOrUrl)
     {
-        static string? TryExtractId(string url, string pattern)
-        {
-            var id = Regex.Match(url, pattern).Groups[1].Value.Pipe(WebUtility.UrlDecode);
-            return !string.IsNullOrWhiteSpace(id) && IsValid(id) ? id : null;
-        }
-
         if (string.IsNullOrWhiteSpace(videoIdOrUrl))
             return null;
 
@@ -42,25 +35,27 @@ public partial struct VideoId
             return videoIdOrUrl;
 
         // Try to extract the ID from the URL
-        return
+        if (YouTubeUrl.TryParse(videoIdOrUrl) is not { } url)
+            return null;
+
+        var id = url.TryGetPathSegment(0) switch
+        {
             // Regular video URL
             // https://www.youtube.com/watch?v=yIVRs6YSbOM
-            TryExtractId(videoIdOrUrl, @"youtube\..+?/watch.*?v=(.*?)(?:&|/|$)")
-            // Short video URL (type 1)
             // https://youtu.be/watch?v=Fcds0_MrgNU
-            ?? TryExtractId(videoIdOrUrl, @"youtu\.be/watch.*?v=(.*?)(?:\?|&|/|$)")
-            // Short video URL (type 2)
+            "watch" => url.TryGetQueryParameter("v"),
+            // Short video URL
             // https://youtu.be/yIVRs6YSbOM
-            ?? TryExtractId(videoIdOrUrl, @"youtu\.be/(.*?)(?:\?|&|/|$)")
-            // Embed URL
+            var segment when url.IsShortened => segment,
+            // Embed, shorts, or live URL
             // https://www.youtube.com/embed/yIVRs6YSbOM
-            ?? TryExtractId(videoIdOrUrl, @"youtube\..+?/embed/(.*?)(?:\?|&|/|$)")
-            // Shorts URL
             // https://www.youtube.com/shorts/sKL1vjP0tIo
-            ?? TryExtractId(videoIdOrUrl, @"youtube\..+?/shorts/(.*?)(?:\?|&|/|$)")
-            // Live URL
             // https://www.youtube.com/live/jfKfPfyJRdk
-            ?? TryExtractId(videoIdOrUrl, @"youtube\..+?/live/(.*?)(?:\?|&|/|$)");
+            "embed" or "shorts" or "live" => url.TryGetPathSegment(1),
+            _ => null,
+        };
+
+        return id is not null && IsValid(id) ? id : null;
     }
 
     /// <summary>

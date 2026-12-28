@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Net;
-using System.Text.RegularExpressions;
 using PowerKit.Extensions;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Channels;
 
@@ -39,16 +38,15 @@ public partial struct ChannelId
 
         // Try to extract the ID from the URL
         // https://www.youtube.com/channel/UC3xnGqlcL3y-GXz5N3wiTJQ
-        var id = Regex
-            .Match(channelIdOrUrl, @"youtube\..+?/channel/(.*?)(?:\?|&|/|$)")
-            .Groups[1]
-            .Value.Pipe(WebUtility.UrlDecode);
+        if (
+            YouTubeUrl.TryParse(channelIdOrUrl) is not { IsShortened: false } url
+            || url.TryGetPathSegment(0) != "channel"
+        )
+            return null;
 
-        if (!string.IsNullOrWhiteSpace(id) && IsValid(id))
-            return id;
+        var id = url.TryGetPathSegment(1);
 
-        // Invalid input
-        return null;
+        return id is not null && IsValid(id) ? id : null;
     }
 
     /// <summary>

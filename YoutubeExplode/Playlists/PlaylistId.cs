@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Net;
-using System.Text.RegularExpressions;
 using PowerKit.Extensions;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Playlists;
 
@@ -29,12 +28,6 @@ public partial struct PlaylistId
 
     private static string? TryNormalize(string? playlistIdOrUrl)
     {
-        static string? TryExtractId(string url, string pattern)
-        {
-            var id = Regex.Match(url, pattern).Groups[1].Value.Pipe(WebUtility.UrlDecode);
-            return !string.IsNullOrWhiteSpace(id) && IsValid(id) ? id : null;
-        }
-
         if (string.IsNullOrWhiteSpace(playlistIdOrUrl))
             return null;
 
@@ -44,19 +37,21 @@ public partial struct PlaylistId
             return playlistIdOrUrl;
 
         // Try to extract the ID from the URL
-        return
-            // Regular playlist URL
-            // https://www.youtube.com/playlist?list=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H
-            TryExtractId(playlistIdOrUrl, @"youtube\..+?/playlist.*?list=(.*?)(?:&|/|$)")
-            // Video URL with playlist ID
-            // https://www.youtube.com/watch?v=b8m9zhNAgKs&list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
-            ?? TryExtractId(playlistIdOrUrl, @"youtube\..+?/watch.*?list=(.*?)(?:&|/|$)")
-            // Short video URL with playlist ID
-            // https://youtu.be/b8m9zhNAgKs/?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
-            ?? TryExtractId(playlistIdOrUrl, @"youtu\.be/.*?/.*?list=(.*?)(?:&|/|$)")
-            // Embed URL with playlist ID
-            // https://www.youtube.com/embed/b8m9zhNAgKs/?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
-            ?? TryExtractId(playlistIdOrUrl, @"youtube\..+?/embed/.*?/.*?list=(.*?)(?:&|/|$)");
+        if (YouTubeUrl.TryParse(playlistIdOrUrl) is not { } url)
+            return null;
+
+        // Regular playlist URL
+        // https://www.youtube.com/playlist?list=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H
+        // Video or embed URL with playlist ID
+        // https://www.youtube.com/watch?v=b8m9zhNAgKs&list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
+        // https://youtu.be/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
+        // https://www.youtube.com/embed/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
+        var id =
+            url.IsShortened || url.TryGetPathSegment(0) is "playlist" or "watch" or "embed"
+                ? url.TryGetQueryParameter("list")
+                : null;
+
+        return id is not null && IsValid(id) ? id : null;
     }
 
     /// <summary>

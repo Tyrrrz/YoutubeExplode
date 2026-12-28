@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Net;
-using System.Text.RegularExpressions;
 using PowerKit.Extensions;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Channels;
 
@@ -37,16 +36,15 @@ public partial struct UserName
 
         // Try to extract the user name from the URL
         // https://www.youtube.com/user/TheTyrrr
-        var userName = Regex
-            .Match(userNameOrUrl, @"youtube\..+?/user/(.*?)(?:\?|&|/|$)")
-            .Groups[1]
-            .Value.Pipe(WebUtility.UrlDecode);
+        if (
+            YouTubeUrl.TryParse(userNameOrUrl) is not { IsShortened: false } url
+            || url.TryGetPathSegment(0) != "user"
+        )
+            return null;
 
-        if (!string.IsNullOrWhiteSpace(userName) && IsValid(userName))
-            return userName;
+        var userName = url.TryGetPathSegment(1);
 
-        // Invalid input
-        return null;
+        return !string.IsNullOrWhiteSpace(userName) && IsValid(userName) ? userName : null;
     }
 
     /// <summary>

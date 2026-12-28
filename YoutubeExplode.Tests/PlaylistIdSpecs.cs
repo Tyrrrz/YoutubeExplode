@@ -44,6 +44,10 @@ public class PlaylistIdSpecs
         "PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr"
     )]
     [Arguments(
+        "youtu.be/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr",
+        "PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr"
+    )]
+    [Arguments(
         "youtube.com/embed/b8m9zhNAgKs/?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr",
         "PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr"
     )]
