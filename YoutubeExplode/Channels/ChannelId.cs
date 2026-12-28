@@ -39,16 +39,16 @@ public partial struct ChannelId
         // Try to extract the ID from the URL
         // https://www.youtube.com/channel/UC3xnGqlcL3y-GXz5N3wiTJQ
         if (
-            YoutubeUrl.TryParse(channelIdOrUrl) is not { IsShortened: false } url
-            || !string.Equals(url.TryGetPathSegment(0), "channel", StringComparison.Ordinal)
+            YoutubeUrl.TryParse(channelIdOrUrl) is { IsShortened: false } url
+            && string.Equals(url.TryGetPathSegment(0), "channel", StringComparison.Ordinal)
+            && url.TryGetPathSegment(1) is { } id
+            && IsValid(id)
         )
         {
-            return null;
+            return id;
         }
 
-        var id = url.TryGetPathSegment(1);
-
-        return id is not null && IsValid(id) ? id : null;
+        return null;
     }
 
     /// <summary>
