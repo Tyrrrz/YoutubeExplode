@@ -1,12 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using YoutubeExplode.Utils;
 
-namespace YoutubeExplode.Utils;
+namespace YoutubeExplode.Bridge;
 
-internal class YouTubeUrl(Uri uri)
+internal class YoutubeUrl(Uri uri)
 {
-    private readonly string[] _segments = uri.AbsolutePath.Trim('/').Split('/');
+    private readonly IReadOnlyList<string> _segments = uri.AbsolutePath.Trim('/').Split('/');
 
     public bool IsShortened { get; } = uri.Host is "youtu.be" or "www.youtu.be";
 
@@ -16,7 +18,7 @@ internal class YouTubeUrl(Uri uri)
     public string? TryGetQueryParameter(string key) =>
         UrlEx.TryGetQueryParameterValue(uri.Query, key);
 
-    public static YouTubeUrl? TryParse(string url)
+    public static YoutubeUrl? TryParse(string url)
     {
         url = url.Trim();
 
@@ -30,7 +32,7 @@ internal class YouTubeUrl(Uri uri)
         if (!Uri.TryCreate(absoluteUrl, UriKind.Absolute, out var uri))
             return null;
 
-        var result = new YouTubeUrl(uri);
+        var result = new YoutubeUrl(uri);
 
         // Allow subdomains and country-specific domains, such as m.youtube.com or youtube.co.uk
         var isYouTubeHost =

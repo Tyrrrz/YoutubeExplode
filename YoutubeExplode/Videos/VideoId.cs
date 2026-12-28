@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using PowerKit.Extensions;
-using YoutubeExplode.Utils;
+using YoutubeExplode.Bridge;
 
 namespace YoutubeExplode.Videos;
 
@@ -35,7 +35,7 @@ public partial struct VideoId
             return videoIdOrUrl;
 
         // Try to extract the ID from the URL
-        if (YouTubeUrl.TryParse(videoIdOrUrl) is not { } url)
+        if (YoutubeUrl.TryParse(videoIdOrUrl) is not { } url)
             return null;
 
         var id = url.TryGetPathSegment(0) switch
@@ -44,14 +44,14 @@ public partial struct VideoId
             // https://www.youtube.com/watch?v=yIVRs6YSbOM
             // https://youtu.be/watch?v=Fcds0_MrgNU
             "watch" => url.TryGetQueryParameter("v"),
-            // Short video URL
-            // https://youtu.be/yIVRs6YSbOM
-            var segment when url.IsShortened => segment,
             // Embed, shorts, or live URL
             // https://www.youtube.com/embed/yIVRs6YSbOM
             // https://www.youtube.com/shorts/sKL1vjP0tIo
             // https://www.youtube.com/live/jfKfPfyJRdk
-            "embed" or "shorts" or "live" => url.TryGetPathSegment(1),
+            "embed" or "shorts" or "live" when !url.IsShortened => url.TryGetPathSegment(1),
+            // Short video URL
+            // https://youtu.be/yIVRs6YSbOM
+            var segment when url.IsShortened => segment,
             _ => null,
         };
 

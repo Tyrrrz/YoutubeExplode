@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using PowerKit.Extensions;
-using YoutubeExplode.Utils;
+using YoutubeExplode.Bridge;
 
 namespace YoutubeExplode.Channels;
 
@@ -36,10 +36,12 @@ public partial struct ChannelSlug
         // Try to extract the slug from the URL
         // https://www.youtube.com/c/Tyrrrz
         if (
-            YouTubeUrl.TryParse(channelSlugOrUrl) is not { IsShortened: false } url
+            YoutubeUrl.TryParse(channelSlugOrUrl) is not { IsShortened: false } url
             || url.TryGetPathSegment(0) != "c"
         )
+        {
             return null;
+        }
 
         var slug = url.TryGetPathSegment(1);
 

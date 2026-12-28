@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using PowerKit.Extensions;
-using YoutubeExplode.Utils;
+using YoutubeExplode.Bridge;
 
 namespace YoutubeExplode.Channels;
 
@@ -37,10 +37,12 @@ public partial struct UserName
         // Try to extract the user name from the URL
         // https://www.youtube.com/user/TheTyrrr
         if (
-            YouTubeUrl.TryParse(userNameOrUrl) is not { IsShortened: false } url
+            YoutubeUrl.TryParse(userNameOrUrl) is not { IsShortened: false } url
             || url.TryGetPathSegment(0) != "user"
         )
+        {
             return null;
+        }
 
         var userName = url.TryGetPathSegment(1);
 

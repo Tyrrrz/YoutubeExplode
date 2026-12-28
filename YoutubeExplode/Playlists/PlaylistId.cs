@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using PowerKit.Extensions;
-using YoutubeExplode.Utils;
+using YoutubeExplode.Bridge;
 
 namespace YoutubeExplode.Playlists;
 
@@ -37,7 +37,7 @@ public partial struct PlaylistId
             return playlistIdOrUrl;
 
         // Try to extract the ID from the URL
-        if (YouTubeUrl.TryParse(playlistIdOrUrl) is not { } url)
+        if (YoutubeUrl.TryParse(playlistIdOrUrl) is not { } url)
             return null;
 
         // Regular playlist URL
