@@ -9,6 +9,21 @@ namespace YoutubeExplode.Utils;
 
 internal static class UrlEx
 {
+    // Includes subdomains and country-specific domains, such as m.youtube.com or youtube.co.uk
+    public static bool IsYoutubeHost(string host) =>
+        host.StartsWith("youtube.", StringComparison.OrdinalIgnoreCase)
+        || host.Contains(".youtube.", StringComparison.OrdinalIgnoreCase);
+
+    public static bool IsShortenedYoutubeHost(string host) =>
+        string.Equals(host, "youtu.be", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(host, "www.youtu.be", StringComparison.OrdinalIgnoreCase);
+
+    public static IReadOnlyList<string> GetPathSegments(Uri uri) =>
+        uri
+            .AbsolutePath.Split(['/'], StringSplitOptions.RemoveEmptyEntries)
+            .Select(s => WebUtility.UrlDecode(s))
+            .ToArray();
+
     private static IEnumerable<KeyValuePair<string, string>> EnumerateQueryParameters(string url)
     {
         var query = url.Contains('?') ? url.SubstringAfter("?") : url;

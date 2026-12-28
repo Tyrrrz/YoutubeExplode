@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using PowerKit.Extensions;
-using YoutubeExplode.Bridge;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Channels;
 
@@ -39,9 +39,10 @@ public partial struct ChannelId
         // Try to extract the ID from the URL
         // https://www.youtube.com/channel/UC3xnGqlcL3y-GXz5N3wiTJQ
         if (
-            YoutubeUrl.TryParse(channelIdOrUrl) is { IsShortened: false } url
-            && string.Equals(url.TryGetPathSegment(0), "channel", StringComparison.Ordinal)
-            && url.TryGetPathSegment(1) is { } id
+            Uri.TryCreate(channelIdOrUrl, UriKind.Absolute, out var uri)
+            && UrlEx.IsYoutubeHost(uri.Host)
+            && UrlEx.GetPathSegments(uri) is [var prefix, var id, ..]
+            && string.Equals(prefix, "channel", StringComparison.Ordinal)
             && IsValid(id)
         )
         {

@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using PowerKit.Extensions;
-using YoutubeExplode.Bridge;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Channels;
 
@@ -37,8 +37,9 @@ public partial struct ChannelHandle
         // Try to extract the handle from the URL
         // https://www.youtube.com/@Tyrrrz
         if (
-            YoutubeUrl.TryParse(channelHandleOrUrl) is { IsShortened: false } url
-            && url.TryGetPathSegment(0) is ['@', .. var handle]
+            Uri.TryCreate(channelHandleOrUrl, UriKind.Absolute, out var uri)
+            && UrlEx.IsYoutubeHost(uri.Host)
+            && UrlEx.GetPathSegments(uri) is [['@', .. var handle], ..]
             && !string.IsNullOrWhiteSpace(handle)
             && IsValid(handle)
         )

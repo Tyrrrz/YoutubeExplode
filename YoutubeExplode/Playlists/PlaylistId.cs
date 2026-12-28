@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using PowerKit.Extensions;
-using YoutubeExplode.Bridge;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Playlists;
 
@@ -44,15 +44,16 @@ public partial struct PlaylistId
         // https://youtu.be/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
         // https://www.youtube.com/embed/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
         if (
-            YoutubeUrl.TryParse(playlistIdOrUrl) is { } url
-            && url.TryGetPathSegment(0) is var pathSegment
+            Uri.TryCreate(playlistIdOrUrl, UriKind.Absolute, out var uri)
+            && (UrlEx.IsYoutubeHost(uri.Host) || UrlEx.IsShortenedYoutubeHost(uri.Host))
+            && UrlEx.GetPathSegments(uri).FirstOrDefault() is var pathSegment
             && (
-                url.IsShortened
+                UrlEx.IsShortenedYoutubeHost(uri.Host)
                 || string.Equals(pathSegment, "playlist", StringComparison.Ordinal)
                 || string.Equals(pathSegment, "watch", StringComparison.Ordinal)
                 || string.Equals(pathSegment, "embed", StringComparison.Ordinal)
             )
-            && url.TryGetQueryParameter("list") is { } id
+            && UrlEx.TryGetQueryParameterValue(uri.Query, "list") is { } id
             && IsValid(id)
         )
         {
