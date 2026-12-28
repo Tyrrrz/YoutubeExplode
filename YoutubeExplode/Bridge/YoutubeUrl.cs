@@ -6,7 +6,7 @@ using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Bridge;
 
-internal class YoutubeUrl(Uri uri)
+internal partial class YoutubeUrl(Uri uri)
 {
     private readonly IReadOnlyList<string> _pathSegments = uri.AbsolutePath.Split(
         ['/'],
@@ -24,29 +24,33 @@ internal class YoutubeUrl(Uri uri)
 
     public string? TryGetQueryParameter(string key) =>
         UrlEx.TryGetQueryParameterValue(uri.Query, key);
+}
 
+internal partial class YoutubeUrl
+{
     public static YoutubeUrl? TryParse(string url)
     {
+        if (!Uri.TryCreate(url.Trim(), UriKind.Absolute, out var uri))
+            return null;
+
         if (
-            !Uri.TryCreate(url.Trim(), UriKind.Absolute, out var uri)
-            || !(
-                string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.Ordinal)
-                || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.Ordinal)
-            )
+            !string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.Ordinal)
+            && !string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.Ordinal)
         )
         {
             return null;
         }
 
-        var result = new YoutubeUrl(uri);
+        if (
+            !uri.Host.StartsWith("youtube.", StringComparison.Ordinal)
+            && !uri.Host.Contains(".youtube.", StringComparison.Ordinal)
+            && !string.Equals(uri.Host, "youtu.be", StringComparison.Ordinal)
+            && !string.Equals(uri.Host, "www.youtu.be", StringComparison.Ordinal)
+        )
+        {
+            return null;
+        }
 
-        var isYouTubeHost =
-            // This implicitly checks for YouTube domains
-            result.IsShortened
-            // Allow subdomains and country-specific domains, such as m.youtube.com or youtube.co.uk
-            || uri.Host.StartsWith("youtube.", StringComparison.Ordinal)
-            || uri.Host.Contains(".youtube.");
-
-        return isYouTubeHost ? result : null;
+        return new YoutubeUrl(uri);
     }
 }
