@@ -22,7 +22,7 @@ public readonly partial struct UserName(string value)
 public partial struct UserName
 {
     private static bool IsValid(string userName) =>
-        userName.Length <= 20 && userName.All(char.IsLetterOrDigit);
+        userName.Length is > 0 and <= 20 && userName.All(char.IsLetterOrDigit);
 
     private static string? TryNormalize(string? userNameOrUrl)
     {
@@ -40,7 +40,6 @@ public partial struct UserName
             UrlEx.IsYoutubeHost(userNameOrUrl)
             && UrlEx.GetPathSegments(userNameOrUrl) is [var prefix, var userName, ..]
             && string.Equals(prefix, "user", StringComparison.Ordinal)
-            && !string.IsNullOrWhiteSpace(userName)
             && IsValid(userName)
         )
         {

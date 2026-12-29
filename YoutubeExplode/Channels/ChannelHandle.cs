@@ -22,7 +22,8 @@ public readonly partial struct ChannelHandle(string value)
 public partial struct ChannelHandle
 {
     private static bool IsValid(string channelHandle) =>
-        channelHandle.All(c => char.IsLetterOrDigit(c) || c is '_' or '-' or '.');
+        channelHandle.Length > 0
+        && channelHandle.All(c => char.IsLetterOrDigit(c) || c is '_' or '-' or '.');
 
     private static string? TryNormalize(string? channelHandleOrUrl)
     {
@@ -39,7 +40,6 @@ public partial struct ChannelHandle
         if (
             UrlEx.IsYoutubeHost(channelHandleOrUrl)
             && UrlEx.GetPathSegments(channelHandleOrUrl) is [['@', .. var handle], ..]
-            && !string.IsNullOrWhiteSpace(handle)
             && IsValid(handle)
         )
         {

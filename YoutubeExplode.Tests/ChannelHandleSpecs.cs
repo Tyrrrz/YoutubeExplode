@@ -37,6 +37,7 @@ public class ChannelHandleSpecs
     [Arguments("")]
     [Arguments("foo bar")]
     [Arguments("https://youtube.com/")]
+    [Arguments("https://youtube.com/@")]
     [Arguments("https://youtube.com@BeauMiles")]
     [Arguments("https://youtube.com/@=BeauMiles")]
     [Arguments("https://youtube.com/@BeauMile$")]

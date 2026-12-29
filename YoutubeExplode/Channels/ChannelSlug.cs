@@ -21,7 +21,8 @@ public readonly partial struct ChannelSlug(string value)
 
 public partial struct ChannelSlug
 {
-    private static bool IsValid(string channelSlug) => channelSlug.All(char.IsLetterOrDigit);
+    private static bool IsValid(string channelSlug) =>
+        channelSlug.Length > 0 && channelSlug.All(char.IsLetterOrDigit);
 
     private static string? TryNormalize(string? channelSlugOrUrl)
     {
@@ -39,7 +40,6 @@ public partial struct ChannelSlug
             UrlEx.IsYoutubeHost(channelSlugOrUrl)
             && UrlEx.GetPathSegments(channelSlugOrUrl) is [var prefix, var slug, ..]
             && string.Equals(prefix, "c", StringComparison.Ordinal)
-            && !string.IsNullOrWhiteSpace(slug)
             && IsValid(slug)
         )
         {
