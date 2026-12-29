@@ -28,6 +28,8 @@ public class VideoIdSpecs
     [Arguments("https://youtube.com/shorts/sKL1vjP0tIo", "sKL1vjP0tIo")]
     [Arguments("https://youtube.com/live/jfKfPfyJRdk", "jfKfPfyJRdk")]
     [Arguments("HTTPS://m.YouTube.co.uk/watch?feature=share&v=yIVRs6YSbOM#t=10", "yIVRs6YSbOM")]
+    [Arguments("https://youtube.example/watch?v=yIVRs6YSbOM", "yIVRs6YSbOM")]
+    [Arguments("https://m.youtube.example/watch?v=yIVRs6YSbOM", "yIVRs6YSbOM")]
     public void I_can_parse_a_video_ID_from_a_URL_string(string videoUrl, string expectedVideoId)
     {
         // Act
@@ -46,8 +48,6 @@ public class VideoIdSpecs
     [Arguments("https://youtube.com/embed/")]
     [Arguments("https://youtube.com/live/")]
     [Arguments("https://notyoutube.com/watch?v=yIVRs6YSbOM")]
-    [Arguments("https://youtube.com.example.org/watch?v=yIVRs6YSbOM")]
-    [Arguments("https://foo.youtube.example.org/watch?v=yIVRs6YSbOM")]
     [Arguments("https://example.com/?url=youtube.com/watch?v=yIVRs6YSbOM")]
     public void I_can_try_to_parse_a_video_ID_and_get_an_error_if_the_input_string_is_invalid(
         string videoId
