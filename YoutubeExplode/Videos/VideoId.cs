@@ -35,16 +35,12 @@ public partial struct VideoId
             return videoIdOrUrl;
 
         // Try to extract the ID from the URL
-
-        // Full URL
         if (UrlEx.IsYoutubeHost(videoIdOrUrl))
         {
             var id = UrlEx.GetPathSegments(videoIdOrUrl) switch
             {
-                // Regular video URL
                 // https://www.youtube.com/watch?v=yIVRs6YSbOM
                 ["watch", ..] => UrlEx.TryGetQueryParameterValue(videoIdOrUrl, "v"),
-                // Embed, shorts, or live URL
                 // https://www.youtube.com/embed/yIVRs6YSbOM
                 // https://www.youtube.com/shorts/sKL1vjP0tIo
                 // https://www.youtube.com/live/jfKfPfyJRdk
@@ -56,7 +52,7 @@ public partial struct VideoId
                 return id;
         }
 
-        // Shortened URL
+        // Try to extract the ID from the URL (shortened)
         if (UrlEx.IsShortenedYoutubeHost(videoIdOrUrl))
         {
             var id = UrlEx.GetPathSegments(videoIdOrUrl) switch
