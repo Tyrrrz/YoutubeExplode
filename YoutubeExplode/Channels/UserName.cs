@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Net;
-using System.Text.RegularExpressions;
 using PowerKit.Extensions;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Channels;
 
@@ -23,7 +22,7 @@ public readonly partial struct UserName(string value)
 public partial struct UserName
 {
     private static bool IsValid(string userName) =>
-        userName.Length <= 20 && userName.All(char.IsLetterOrDigit);
+        userName.Length is > 0 and <= 20 && userName.All(char.IsLetterOrDigit);
 
     private static string? TryNormalize(string? userNameOrUrl)
     {
@@ -37,15 +36,16 @@ public partial struct UserName
 
         // Try to extract the user name from the URL
         // https://www.youtube.com/user/TheTyrrr
-        var userName = Regex
-            .Match(userNameOrUrl, @"youtube\..+?/user/(.*?)(?:\?|&|/|$)")
-            .Groups[1]
-            .Value.Pipe(WebUtility.UrlDecode);
-
-        if (!string.IsNullOrWhiteSpace(userName) && IsValid(userName))
+        if (
+            UrlEx.IsYoutubeHost(userNameOrUrl)
+            && UrlEx.GetPathSegments(userNameOrUrl) is [var prefix, var userName, ..]
+            && string.Equals(prefix, "user", StringComparison.Ordinal)
+            && IsValid(userName)
+        )
+        {
             return userName;
+        }
 
-        // Invalid input
         return null;
     }
 

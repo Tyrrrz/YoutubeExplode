@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Net;
-using System.Text.RegularExpressions;
 using PowerKit.Extensions;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Channels;
 
@@ -22,7 +21,8 @@ public readonly partial struct ChannelSlug(string value)
 
 public partial struct ChannelSlug
 {
-    private static bool IsValid(string channelSlug) => channelSlug.All(char.IsLetterOrDigit);
+    private static bool IsValid(string channelSlug) =>
+        channelSlug.Length > 0 && channelSlug.All(char.IsLetterOrDigit);
 
     private static string? TryNormalize(string? channelSlugOrUrl)
     {
@@ -36,15 +36,16 @@ public partial struct ChannelSlug
 
         // Try to extract the slug from the URL
         // https://www.youtube.com/c/Tyrrrz
-        var slug = Regex
-            .Match(channelSlugOrUrl, @"youtube\..+?/c/(.*?)(?:\?|&|/|$)")
-            .Groups[1]
-            .Value.Pipe(WebUtility.UrlDecode);
-
-        if (!string.IsNullOrWhiteSpace(slug) && IsValid(slug))
+        if (
+            UrlEx.IsYoutubeHost(channelSlugOrUrl)
+            && UrlEx.GetPathSegments(channelSlugOrUrl) is [var prefix, var slug, ..]
+            && string.Equals(prefix, "c", StringComparison.Ordinal)
+            && IsValid(slug)
+        )
+        {
             return slug;
+        }
 
-        // Invalid input
         return null;
     }
 

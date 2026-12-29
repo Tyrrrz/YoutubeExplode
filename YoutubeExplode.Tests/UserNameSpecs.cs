@@ -20,8 +20,8 @@ public class UserNameSpecs
     }
 
     [Test]
-    [Arguments("youtube.com/user/ProZD", "ProZD")]
-    [Arguments("youtube.com/user/TheTyrrr", "TheTyrrr")]
+    [Arguments("https://youtube.com/user/ProZD", "ProZD")]
+    [Arguments("https://youtube.com/user/TheTyrrr", "TheTyrrr")]
     public void I_can_parse_a_user_name_from_a_URL_string(string userUrl, string expectedUserName)
     {
         // Act
@@ -37,8 +37,8 @@ public class UserNameSpecs
     [Arguments("0123456789ABCDEFGHIJK")]
     [Arguments("A1B2C3-")]
     [Arguments("=0123456789ABCDEF")]
-    [Arguments("youtube.com/user/P_roZD")]
-    [Arguments("example.com/user/ProZD")]
+    [Arguments("https://youtube.com/user/P_roZD")]
+    [Arguments("https://example.com/user/ProZD")]
     public void I_can_try_to_parse_a_user_name_and_get_an_error_if_the_input_string_is_invalid(
         string userName
     )

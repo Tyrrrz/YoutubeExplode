@@ -19,8 +19,8 @@ public class ChannelHandleSpecs
     }
 
     [Test]
-    [Arguments("youtube.com/@BeauMiles", "BeauMiles")]
-    [Arguments("youtube.com/@a-z.0_9", "a-z.0_9")]
+    [Arguments("https://youtube.com/@BeauMiles", "BeauMiles")]
+    [Arguments("https://youtube.com/@a-z.0_9", "a-z.0_9")]
     public void I_can_parse_a_channel_handle_from_a_URL_string(
         string channelUrl,
         string expectedChannelHandle
@@ -36,12 +36,13 @@ public class ChannelHandleSpecs
     [Test]
     [Arguments("")]
     [Arguments("foo bar")]
-    [Arguments("youtube.com/")]
-    [Arguments("youtube.com@BeauMiles")]
-    [Arguments("youtube.com/@=BeauMiles")]
-    [Arguments("youtube.com/@BeauMile$")]
-    [Arguments("youtube.com/@Beau+Miles")]
-    [Arguments("youtube.com/?@BeauMiles")]
+    [Arguments("https://youtube.com/")]
+    [Arguments("https://youtube.com/@")]
+    [Arguments("https://youtube.com@BeauMiles")]
+    [Arguments("https://youtube.com/@=BeauMiles")]
+    [Arguments("https://youtube.com/@BeauMile$")]
+    [Arguments("https://youtube.com/@Beau+Miles")]
+    [Arguments("https://youtube.com/?@BeauMiles")]
     public void I_can_try_to_parse_a_channel_handle_and_get_an_error_if_the_input_string_is_invalid(
         string channelHandleOrUrl
     )

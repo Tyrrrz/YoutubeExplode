@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using System.Net;
-using System.Text.RegularExpressions;
 using PowerKit.Extensions;
+using YoutubeExplode.Utils;
 
 namespace YoutubeExplode.Channels;
 
@@ -23,7 +22,8 @@ public readonly partial struct ChannelHandle(string value)
 public partial struct ChannelHandle
 {
     private static bool IsValid(string channelHandle) =>
-        channelHandle.All(c => char.IsLetterOrDigit(c) || c is '_' or '-' or '.');
+        channelHandle.Length > 0
+        && channelHandle.All(c => char.IsLetterOrDigit(c) || c is '_' or '-' or '.');
 
     private static string? TryNormalize(string? channelHandleOrUrl)
     {
@@ -37,15 +37,15 @@ public partial struct ChannelHandle
 
         // Try to extract the handle from the URL
         // https://www.youtube.com/@Tyrrrz
-        var handle = Regex
-            .Match(channelHandleOrUrl, @"youtube\..+?/@(.*?)(?:\?|&|/|$)")
-            .Groups[1]
-            .Value.Pipe(WebUtility.UrlDecode);
-
-        if (!string.IsNullOrWhiteSpace(handle) && IsValid(handle))
+        if (
+            UrlEx.IsYoutubeHost(channelHandleOrUrl)
+            && UrlEx.GetPathSegments(channelHandleOrUrl) is [['@', .. var handle], ..]
+            && IsValid(handle)
+        )
+        {
             return handle;
+        }
 
-        // Invalid input
         return null;
     }
 
