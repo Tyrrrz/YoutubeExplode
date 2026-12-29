@@ -35,32 +35,43 @@ public partial struct VideoId
             return videoIdOrUrl;
 
         // Try to extract the ID from the URL
-        if (
-            Uri.TryCreate(videoIdOrUrl, UriKind.Absolute, out var uri)
-            && (UrlEx.IsYoutubeHost(uri.Host) || UrlEx.IsShortenedYoutubeHost(uri.Host))
-        )
+        if (Uri.TryCreate(videoIdOrUrl, UriKind.Absolute, out var uri))
         {
-            var isShortened = UrlEx.IsShortenedYoutubeHost(uri.Host);
-
-            var id = UrlEx.GetPathSegments(uri) switch
+            // Shortened URL
+            if (UrlEx.IsShortenedYoutubeHost(uri.Host))
             {
-                // Regular video URL
-                // https://www.youtube.com/watch?v=yIVRs6YSbOM
-                // https://youtu.be/watch?v=Fcds0_MrgNU
-                ["watch", ..] => UrlEx.TryGetQueryParameterValue(uri.Query, "v"),
-                // Embed, shorts, or live URL
-                // https://www.youtube.com/embed/yIVRs6YSbOM
-                // https://www.youtube.com/shorts/sKL1vjP0tIo
-                // https://www.youtube.com/live/jfKfPfyJRdk
-                ["embed" or "shorts" or "live", var segment, ..] when !isShortened => segment,
-                // Short video URL
-                // https://youtu.be/yIVRs6YSbOM
-                [var segment, ..] when isShortened => segment,
-                _ => null,
-            };
+                var id = UrlEx.GetPathSegments(uri) switch
+                {
+                    // https://youtu.be/watch?v=Fcds0_MrgNU
+                    ["watch", ..] => UrlEx.TryGetQueryParameterValue(uri.Query, "v"),
+                    // https://youtu.be/yIVRs6YSbOM
+                    [var segment, ..] => segment,
+                    _ => null,
+                };
 
-            if (id is not null && IsValid(id))
-                return id;
+                if (id is not null && IsValid(id))
+                    return id;
+            }
+
+            // Full URL
+            if (UrlEx.IsYoutubeHost(uri.Host))
+            {
+                var id = UrlEx.GetPathSegments(uri) switch
+                {
+                    // Regular video URL
+                    // https://www.youtube.com/watch?v=yIVRs6YSbOM
+                    ["watch", ..] => UrlEx.TryGetQueryParameterValue(uri.Query, "v"),
+                    // Embed, shorts, or live URL
+                    // https://www.youtube.com/embed/yIVRs6YSbOM
+                    // https://www.youtube.com/shorts/sKL1vjP0tIo
+                    // https://www.youtube.com/live/jfKfPfyJRdk
+                    ["embed" or "shorts" or "live", var segment, ..] => segment,
+                    _ => null,
+                };
+
+                if (id is not null && IsValid(id))
+                    return id;
+            }
         }
 
         return null;

@@ -43,21 +43,33 @@ public partial struct PlaylistId
         // https://www.youtube.com/watch?v=b8m9zhNAgKs&list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
         // https://youtu.be/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
         // https://www.youtube.com/embed/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
-        if (
-            Uri.TryCreate(playlistIdOrUrl, UriKind.Absolute, out var uri)
-            && (UrlEx.IsYoutubeHost(uri.Host) || UrlEx.IsShortenedYoutubeHost(uri.Host))
-            && UrlEx.GetPathSegments(uri).FirstOrDefault() is var pathSegment
-            && (
-                UrlEx.IsShortenedYoutubeHost(uri.Host)
-                || string.Equals(pathSegment, "playlist", StringComparison.Ordinal)
-                || string.Equals(pathSegment, "watch", StringComparison.Ordinal)
-                || string.Equals(pathSegment, "embed", StringComparison.Ordinal)
-            )
-            && UrlEx.TryGetQueryParameterValue(uri.Query, "list") is { } id
-            && IsValid(id)
-        )
+        if (Uri.TryCreate(playlistIdOrUrl, UriKind.Absolute, out var uri))
         {
-            return id;
+            // Shortened URL
+            if (
+                UrlEx.IsShortenedYoutubeHost(uri.Host)
+                && UrlEx.TryGetQueryParameterValue(uri.Query, "list") is { } shortenedUrlId
+                && IsValid(shortenedUrlId)
+            )
+            {
+                return shortenedUrlId;
+            }
+
+            // Full URL
+            if (
+                UrlEx.IsYoutubeHost(uri.Host)
+                && UrlEx.GetPathSegments(uri).FirstOrDefault() is var pathSegment
+                && (
+                    string.Equals(pathSegment, "playlist", StringComparison.Ordinal)
+                    || string.Equals(pathSegment, "watch", StringComparison.Ordinal)
+                    || string.Equals(pathSegment, "embed", StringComparison.Ordinal)
+                )
+                && UrlEx.TryGetQueryParameterValue(uri.Query, "list") is { } id
+                && IsValid(id)
+            )
+            {
+                return id;
+            }
         }
 
         return null;
