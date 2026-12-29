@@ -46,6 +46,8 @@ public class VideoIdSpecs
     [Arguments("https://youtube.com/embed/")]
     [Arguments("https://youtube.com/live/")]
     [Arguments("https://notyoutube.com/watch?v=yIVRs6YSbOM")]
+    [Arguments("https://youtube.com.example.org/watch?v=yIVRs6YSbOM")]
+    [Arguments("https://foo.youtube.example.org/watch?v=yIVRs6YSbOM")]
     [Arguments("https://example.com/?url=youtube.com/watch?v=yIVRs6YSbOM")]
     public void I_can_try_to_parse_a_video_ID_and_get_an_error_if_the_input_string_is_invalid(
         string videoId
