@@ -36,21 +36,16 @@ public partial struct PlaylistId
         if (IsValid(playlistIdOrUrl))
             return playlistIdOrUrl;
 
-        // Try to extract the ID from the URL
-        // Regular playlist URL
-        // https://www.youtube.com/playlist?list=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H
-        // Video or embed URL with playlist ID
-        // https://www.youtube.com/watch?v=b8m9zhNAgKs&list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
-        // https://youtu.be/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
-        // https://www.youtube.com/embed/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
-
         // Full URL
         if (
             UrlEx.IsYoutubeHost(playlistIdOrUrl)
             && UrlEx.GetPathSegments(playlistIdOrUrl).FirstOrDefault() is var pathSegment
             && (
+                // https://www.youtube.com/playlist?list=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H
                 string.Equals(pathSegment, "playlist", StringComparison.Ordinal)
+                // https://www.youtube.com/watch?v=b8m9zhNAgKs&list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
                 || string.Equals(pathSegment, "watch", StringComparison.Ordinal)
+                // https://www.youtube.com/embed/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
                 || string.Equals(pathSegment, "embed", StringComparison.Ordinal)
             )
             && UrlEx.TryGetQueryParameterValue(playlistIdOrUrl, "list") is { } id
@@ -63,6 +58,7 @@ public partial struct PlaylistId
         // Shortened URL
         if (
             UrlEx.IsShortenedYoutubeHost(playlistIdOrUrl)
+            // https://youtu.be/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
             && UrlEx.TryGetQueryParameterValue(playlistIdOrUrl, "list") is { } shortenedUrlId
             && IsValid(shortenedUrlId)
         )
