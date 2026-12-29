@@ -27,14 +27,14 @@ internal static class UrlEx
             || string.Equals(host, "www.youtu.be", StringComparison.OrdinalIgnoreCase)
         );
 
-    public static IReadOnlyList<string> GetPathSegments(string url) =>
+    public static IReadOnlyList<string> EnumeratePathSegments(string url) =>
         TryParseUri(url)
             ?.AbsolutePath.Split(['/'], StringSplitOptions.RemoveEmptyEntries)
             .Select(s => WebUtility.UrlDecode(s))
             .ToArray()
         ?? [];
 
-    private static IEnumerable<KeyValuePair<string, string>> GetQueryParameters(string url)
+    private static IEnumerable<KeyValuePair<string, string>> EnumerateQueryParameters(string url)
     {
         // Accepts either a URL or a bare query string
         var urlWithoutFragment = url.SubstringUntil("#");
@@ -55,12 +55,12 @@ internal static class UrlEx
         }
     }
 
-    public static IReadOnlyDictionary<string, string> GetQueryParameterDictionary(string url) =>
-        GetQueryParameters(url).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+    public static IReadOnlyDictionary<string, string> GetQueryParameters(string url) =>
+        EnumerateQueryParameters(url).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
 
     private static KeyValuePair<string, string>? TryGetQueryParameter(string url, string key)
     {
-        foreach (var parameter in GetQueryParameters(url))
+        foreach (var parameter in EnumerateQueryParameters(url))
         {
             if (string.Equals(parameter.Key, key, StringComparison.Ordinal))
                 return parameter;
@@ -83,7 +83,7 @@ internal static class UrlEx
         var urlBuilder = new UriBuilder(url);
         var queryBuilder = new StringBuilder();
 
-        foreach (var parameter in GetQueryParameters(url))
+        foreach (var parameter in EnumerateQueryParameters(url))
         {
             if (string.Equals(parameter.Key, key, StringComparison.Ordinal))
                 continue;

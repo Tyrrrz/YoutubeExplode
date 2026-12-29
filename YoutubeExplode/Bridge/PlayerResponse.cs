@@ -105,7 +105,7 @@ internal partial class PlayerResponse(JsonElement content)
             ?.GetPropertyOrNull("ypcTrailerRenderer")
             ?.GetPropertyOrNull("playerVars")
             ?.GetStringOrNull()
-            ?.Pipe(UrlEx.GetQueryParameterDictionary)
+            ?.Pipe(UrlEx.GetQueryParameters)
             .GetValueOrDefault("video_id")
         ?? Playability
             ?.GetPropertyOrNull("errorScreen")
@@ -214,14 +214,11 @@ internal partial class PlayerResponse
 
         [Lazy]
         private IReadOnlyDictionary<string, string>? CipherData =>
-            content
-                .GetPropertyOrNull("cipher")
-                ?.GetStringOrNull()
-                ?.Pipe(UrlEx.GetQueryParameterDictionary)
+            content.GetPropertyOrNull("cipher")?.GetStringOrNull()?.Pipe(UrlEx.GetQueryParameters)
             ?? content
                 .GetPropertyOrNull("signatureCipher")
                 ?.GetStringOrNull()
-                ?.Pipe(UrlEx.GetQueryParameterDictionary);
+                ?.Pipe(UrlEx.GetQueryParameters);
 
         [Lazy]
         public string? Url =>
