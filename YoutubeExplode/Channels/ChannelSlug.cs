@@ -36,9 +36,8 @@ public partial struct ChannelSlug
         // Try to extract the slug from the URL
         // https://www.youtube.com/c/Tyrrrz
         if (
-            Uri.TryCreate(channelSlugOrUrl, UriKind.Absolute, out var uri)
-            && UrlEx.IsYoutubeHost(uri.Host)
-            && UrlEx.GetPathSegments(uri) is [var prefix, var slug, ..]
+            UrlEx.IsYoutubeHost(channelSlugOrUrl)
+            && UrlEx.GetPathSegments(channelSlugOrUrl) is [var prefix, var slug, ..]
             && string.Equals(prefix, "c", StringComparison.Ordinal)
             && !string.IsNullOrWhiteSpace(slug)
             && IsValid(slug)

@@ -39,9 +39,8 @@ public partial struct ChannelId
         // Try to extract the ID from the URL
         // https://www.youtube.com/channel/UC3xnGqlcL3y-GXz5N3wiTJQ
         if (
-            Uri.TryCreate(channelIdOrUrl, UriKind.Absolute, out var uri)
-            && UrlEx.IsYoutubeHost(uri.Host)
-            && UrlEx.GetPathSegments(uri) is [var prefix, var id, ..]
+            UrlEx.IsYoutubeHost(channelIdOrUrl)
+            && UrlEx.GetPathSegments(channelIdOrUrl) is [var prefix, var id, ..]
             && string.Equals(prefix, "channel", StringComparison.Ordinal)
             && IsValid(id)
         )

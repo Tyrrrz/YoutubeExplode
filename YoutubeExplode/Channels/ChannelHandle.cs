@@ -37,9 +37,8 @@ public partial struct ChannelHandle
         // Try to extract the handle from the URL
         // https://www.youtube.com/@Tyrrrz
         if (
-            Uri.TryCreate(channelHandleOrUrl, UriKind.Absolute, out var uri)
-            && UrlEx.IsYoutubeHost(uri.Host)
-            && UrlEx.GetPathSegments(uri) is [['@', .. var handle], ..]
+            UrlEx.IsYoutubeHost(channelHandleOrUrl)
+            && UrlEx.GetPathSegments(channelHandleOrUrl) is [['@', .. var handle], ..]
             && !string.IsNullOrWhiteSpace(handle)
             && IsValid(handle)
         )

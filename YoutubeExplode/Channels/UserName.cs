@@ -37,9 +37,8 @@ public partial struct UserName
         // Try to extract the user name from the URL
         // https://www.youtube.com/user/TheTyrrr
         if (
-            Uri.TryCreate(userNameOrUrl, UriKind.Absolute, out var uri)
-            && UrlEx.IsYoutubeHost(uri.Host)
-            && UrlEx.GetPathSegments(uri) is [var prefix, var userName, ..]
+            UrlEx.IsYoutubeHost(userNameOrUrl)
+            && UrlEx.GetPathSegments(userNameOrUrl) is [var prefix, var userName, ..]
             && string.Equals(prefix, "user", StringComparison.Ordinal)
             && !string.IsNullOrWhiteSpace(userName)
             && IsValid(userName)

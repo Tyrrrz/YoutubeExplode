@@ -35,43 +35,41 @@ public partial struct VideoId
             return videoIdOrUrl;
 
         // Try to extract the ID from the URL
-        if (Uri.TryCreate(videoIdOrUrl, UriKind.Absolute, out var uri))
+
+        // Shortened URL
+        if (UrlEx.IsShortenedYoutubeHost(videoIdOrUrl))
         {
-            // Shortened URL
-            if (UrlEx.IsShortenedYoutubeHost(uri.Host))
+            var id = UrlEx.GetPathSegments(videoIdOrUrl) switch
             {
-                var id = UrlEx.GetPathSegments(uri) switch
-                {
-                    // https://youtu.be/watch?v=Fcds0_MrgNU
-                    ["watch", ..] => UrlEx.TryGetQueryParameterValue(uri.Query, "v"),
-                    // https://youtu.be/yIVRs6YSbOM
-                    [var segment, ..] => segment,
-                    _ => null,
-                };
+                // https://youtu.be/watch?v=Fcds0_MrgNU
+                ["watch", ..] => UrlEx.TryGetQueryParameterValue(videoIdOrUrl, "v"),
+                // https://youtu.be/yIVRs6YSbOM
+                [var segment, ..] => segment,
+                _ => null,
+            };
 
-                if (id is not null && IsValid(id))
-                    return id;
-            }
+            if (id is not null && IsValid(id))
+                return id;
+        }
 
-            // Full URL
-            if (UrlEx.IsYoutubeHost(uri.Host))
+        // Full URL
+        if (UrlEx.IsYoutubeHost(videoIdOrUrl))
+        {
+            var id = UrlEx.GetPathSegments(videoIdOrUrl) switch
             {
-                var id = UrlEx.GetPathSegments(uri) switch
-                {
-                    // Regular video URL
-                    // https://www.youtube.com/watch?v=yIVRs6YSbOM
-                    ["watch", ..] => UrlEx.TryGetQueryParameterValue(uri.Query, "v"),
-                    // Embed, shorts, or live URL
-                    // https://www.youtube.com/embed/yIVRs6YSbOM
-                    // https://www.youtube.com/shorts/sKL1vjP0tIo
-                    // https://www.youtube.com/live/jfKfPfyJRdk
-                    ["embed" or "shorts" or "live", var segment, ..] => segment,
-                    _ => null,
-                };
+                // Regular video URL
+                // https://www.youtube.com/watch?v=yIVRs6YSbOM
+                ["watch", ..] => UrlEx.TryGetQueryParameterValue(videoIdOrUrl, "v"),
+                // Embed, shorts, or live URL
+                // https://www.youtube.com/embed/yIVRs6YSbOM
+                // https://www.youtube.com/shorts/sKL1vjP0tIo
+                // https://www.youtube.com/live/jfKfPfyJRdk
+                ["embed" or "shorts" or "live", var segment, ..] => segment,
+                _ => null,
+            };
 
-                if (id is not null && IsValid(id))
-                    return id;
-            }
+            if (id is not null && IsValid(id))
+                return id;
         }
 
         return null;

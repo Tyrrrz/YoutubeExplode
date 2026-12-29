@@ -73,6 +73,7 @@ public class PlaylistIdSpecs
     [Arguments("PLm_3vnTS-pvmZFuF3L=Pyhqf8kTTYVKjW")]
     [Arguments("https://youtube.com/playlist?lisp=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H")]
     [Arguments("https://youtube.com/")]
+    [Arguments("https://youtu.be/b8m9zhNAgKs&list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr")]
     public void I_can_try_to_parse_a_playlist_ID_and_get_an_error_if_the_input_string_is_invalid(
         string playlistIdOrUrl
     )
