@@ -36,7 +36,7 @@ public partial struct PlaylistId
         if (IsValid(playlistIdOrUrl))
             return playlistIdOrUrl;
 
-        // Full URL
+        // Try to extract the ID from the URL
         if (
             UrlEx.IsYoutubeHost(playlistIdOrUrl)
             && UrlEx.GetPathSegments(playlistIdOrUrl).FirstOrDefault() is var pathSegment
@@ -55,7 +55,7 @@ public partial struct PlaylistId
             return id;
         }
 
-        // Shortened URL
+        // Try to extract the ID from the URL (shortened)
         if (
             UrlEx.IsShortenedYoutubeHost(playlistIdOrUrl)
             // https://youtu.be/b8m9zhNAgKs?list=PL9tY0BWXOZFuFEG_GtOBZ8-8wbkH-NVAr
