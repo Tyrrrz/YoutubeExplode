@@ -38,7 +38,7 @@ public partial struct UserName
         // https://www.youtube.com/user/TheTyrrr
         if (
             UrlEx.IsYoutubeHost(userNameOrUrl)
-            && UrlEx.EnumeratePathSegments(userNameOrUrl) is [var prefix, var userName, ..]
+            && UrlEx.GetPathSegments(userNameOrUrl) is [var prefix, var userName, ..]
             && string.Equals(prefix, "user", StringComparison.Ordinal)
             && IsValid(userName)
         )

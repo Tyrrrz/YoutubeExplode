@@ -39,7 +39,7 @@ public partial struct ChannelHandle
         // https://www.youtube.com/@Tyrrrz
         if (
             UrlEx.IsYoutubeHost(channelHandleOrUrl)
-            && UrlEx.EnumeratePathSegments(channelHandleOrUrl) is [['@', .. var handle], ..]
+            && UrlEx.GetPathSegments(channelHandleOrUrl) is [['@', .. var handle], ..]
             && IsValid(handle)
         )
         {

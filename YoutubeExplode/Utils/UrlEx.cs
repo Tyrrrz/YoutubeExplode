@@ -27,7 +27,7 @@ internal static class UrlEx
             || string.Equals(host, "www.youtu.be", StringComparison.OrdinalIgnoreCase)
         );
 
-    public static IReadOnlyList<string> EnumeratePathSegments(string url) =>
+    public static IReadOnlyList<string> GetPathSegments(string url) =>
         TryParseUri(url)
             ?.AbsolutePath.Split(['/'], StringSplitOptions.RemoveEmptyEntries)
             .Select(s => WebUtility.UrlDecode(s))
