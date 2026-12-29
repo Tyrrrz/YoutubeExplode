@@ -37,7 +37,7 @@ public partial struct VideoId
         // Try to extract the ID from the URL
         if (UrlEx.IsYoutubeHost(videoIdOrUrl))
         {
-            var id = UrlEx.EnumeratePathSegments(videoIdOrUrl) switch
+            var id = UrlEx.GetPathSegments(videoIdOrUrl) switch
             {
                 // https://www.youtube.com/watch?v=yIVRs6YSbOM
                 ["watch", ..] => UrlEx.TryGetQueryParameterValue(videoIdOrUrl, "v"),
@@ -55,7 +55,7 @@ public partial struct VideoId
         // Try to extract the ID from the URL (shortened)
         if (UrlEx.IsShortenedYoutubeHost(videoIdOrUrl))
         {
-            var id = UrlEx.EnumeratePathSegments(videoIdOrUrl) switch
+            var id = UrlEx.GetPathSegments(videoIdOrUrl) switch
             {
                 // https://youtu.be/watch?v=Fcds0_MrgNU
                 ["watch", ..] => UrlEx.TryGetQueryParameterValue(videoIdOrUrl, "v"),

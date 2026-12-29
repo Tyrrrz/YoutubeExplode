@@ -39,7 +39,7 @@ public partial struct PlaylistId
         // Try to extract the ID from the URL
         if (
             UrlEx.IsYoutubeHost(playlistIdOrUrl)
-            && UrlEx.EnumeratePathSegments(playlistIdOrUrl).FirstOrDefault() is var pathSegment
+            && UrlEx.GetPathSegments(playlistIdOrUrl).FirstOrDefault() is var pathSegment
             && (
                 // https://www.youtube.com/playlist?list=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H
                 string.Equals(pathSegment, "playlist", StringComparison.Ordinal)

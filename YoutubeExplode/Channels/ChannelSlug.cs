@@ -38,7 +38,7 @@ public partial struct ChannelSlug
         // https://www.youtube.com/c/Tyrrrz
         if (
             UrlEx.IsYoutubeHost(channelSlugOrUrl)
-            && UrlEx.EnumeratePathSegments(channelSlugOrUrl) is [var prefix, var slug, ..]
+            && UrlEx.GetPathSegments(channelSlugOrUrl) is [var prefix, var slug, ..]
             && string.Equals(prefix, "c", StringComparison.Ordinal)
             && IsValid(slug)
         )

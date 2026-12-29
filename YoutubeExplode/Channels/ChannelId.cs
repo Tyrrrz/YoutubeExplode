@@ -40,7 +40,7 @@ public partial struct ChannelId
         // https://www.youtube.com/channel/UC3xnGqlcL3y-GXz5N3wiTJQ
         if (
             UrlEx.IsYoutubeHost(channelIdOrUrl)
-            && UrlEx.EnumeratePathSegments(channelIdOrUrl) is [var prefix, var id, ..]
+            && UrlEx.GetPathSegments(channelIdOrUrl) is [var prefix, var id, ..]
             && string.Equals(prefix, "channel", StringComparison.Ordinal)
             && IsValid(id)
         )
