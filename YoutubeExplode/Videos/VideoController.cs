@@ -18,6 +18,10 @@ internal class VideoController(HttpClient http)
 
     protected HttpClient Http { get; } = http;
 
+    // Discards the cached visitor, so that a new one is resolved on the next request.
+    // The HTTP handler makes sure that the stored visitor cookies are not sent along with it.
+    public void ResetVisitor() => _visitorData = null;
+
     private async ValueTask<string> ResolveVisitorDataAsync(
         CancellationToken cancellationToken = default
     )
